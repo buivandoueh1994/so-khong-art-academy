@@ -36,10 +36,10 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
 
         {/* Mobile Audience Filter Bar */}
         <div className="lg:hidden flex items-center justify-center mb-5">
-          <div className="bg-amber-100/80 p-1.5 rounded-full flex gap-1 border border-amber-200">
+          <div className="bg-amber-100/80 p-1 rounded-full flex gap-1 border border-amber-200 max-w-full">
             <button
               onClick={() => setActiveMobileTab('both')}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-all whitespace-nowrap ${
                 activeMobileTab === 'both'
                   ? 'bg-charcoal-900 text-white shadow-sm'
                   : 'text-charcoal-700 hover:text-charcoal-900'
@@ -49,23 +49,23 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
             </button>
             <button
               onClick={() => setActiveMobileTab('kids')}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-all whitespace-nowrap ${
                 activeMobileTab === 'kids'
                   ? 'bg-amber-400 text-charcoal-900 shadow-sm'
                   : 'text-charcoal-700 hover:text-charcoal-900'
               }`}
             >
-              🎨 Bé (4–15 tuổi)
+              🎨 Bé (4–15t)
             </button>
             <button
               onClick={() => setActiveMobileTab('adults')}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-full text-[11px] font-bold transition-all whitespace-nowrap ${
                 activeMobileTab === 'adults'
                   ? 'bg-stone-800 text-amber-200 shadow-sm'
                   : 'text-charcoal-700 hover:text-charcoal-900'
               }`}
             >
-              🖌️ Người lớn &amp; Online
+              🖌️ Người lớn
             </button>
           </div>
         </div>

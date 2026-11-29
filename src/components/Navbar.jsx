@@ -60,14 +60,14 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
           {/* ================= 1. BRAND LOGO (LEFT) ================= */}
           <button
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2 group cursor-pointer text-left focus:outline-none flex-shrink-0"
+            className="flex items-center gap-1.5 sm:gap-2 group cursor-pointer text-left focus:outline-none min-w-0"
           >
-            <BrandStamp className="w-8 h-8 sm:w-9 sm:h-9 transition-transform group-hover:rotate-12 duration-300 flex-shrink-0" />
-            <div className="flex flex-col">
-              <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-charcoal-900 leading-none">
+            <BrandStamp className="w-7 h-7 sm:w-9 sm:h-9 transition-transform group-hover:rotate-12 duration-300 flex-shrink-0" />
+            <div className="flex flex-col min-w-0">
+              <span className="font-heading font-black text-[15px] sm:text-xl tracking-tight text-charcoal-900 leading-none truncate">
                 LỚP VẼ SỐ KHÔNG
               </span>
-              <span className="text-[10px] font-semibold text-charcoal-500 tracking-wider uppercase font-sans mt-0.5">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-charcoal-500 tracking-wider uppercase font-sans mt-0.5 truncate">
                 {STUDIO_BRAND.subName} • 5 Cơ Sở
               </span>
             </div>
@@ -148,10 +148,11 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
             
             <button
               onClick={onOpenTrialModal}
-              className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-full border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181B] hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
+              className="relative inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-[11px] sm:text-sm rounded-full border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181B] hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-charcoal-900 flex-shrink-0" />
-              <span>Đăng ký học thử (0đ)</span>
+              <span className="sm:hidden">Học thử 0đ</span>
+              <span className="hidden sm:inline">Đăng ký học thử (0đ)</span>
             </button>
 
             <button
