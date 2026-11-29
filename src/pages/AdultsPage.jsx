@@ -151,7 +151,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-heading font-black text-charcoal-900 tracking-tight leading-tight mb-4">
-                Vẽ Đẹp Không Cần Năng Khiếu – <br />
+                Vẽ Đẹp Không Cần Năng Khiếu <br />
                 <span className="text-amber-700 underline decoration-amber-400 decoration-wavy">
                   Bắt Đầu Từ Con Số 0
                 </span>

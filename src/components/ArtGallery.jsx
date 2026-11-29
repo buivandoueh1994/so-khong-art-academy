@@ -197,13 +197,13 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
               className="group bg-[#FFFDF9] rounded-3xl overflow-hidden border-2 border-amber-200/90 hover:border-charcoal-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col"
             >
               <div
-                className="relative h-72 overflow-hidden cursor-pointer bg-stone-100"
+                className="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden cursor-pointer bg-stone-100"
                 onClick={() => setSelectedArtwork(art)}
               >
                 <img
                   src={art.image}
                   alt={art.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-charcoal-900/0 group-hover:bg-charcoal-900/30 transition-colors flex items-center justify-center">
