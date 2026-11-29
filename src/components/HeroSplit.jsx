@@ -95,9 +95,9 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
             <div className="relative group flex-1 flex flex-col justify-center">
               <div className="relative h-60 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden border-2 border-stone-800/10 shadow-md">
                 <img
-                  src="/assets/hero_kids.jpg"
-                  alt="Bé học vẽ sáng tạo tại Lớp Vẽ Số Không"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="/assets/fb/real_kids_group.jpg"
+                  alt="Các bé học viên Lớp Vẽ Số Không vui vẻ khoe tác phẩm thực tế tại lớp"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   loading="eager"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-zinc-950/5 to-transparent" />
@@ -167,9 +167,9 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
             <div className="relative group flex-1 flex flex-col justify-center">
               <div className="relative h-60 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden border-2 border-stone-800/10 shadow-md">
                 <img
-                  src="/assets/hero_adults.jpg"
-                  alt="Không gian học vẽ Mỹ Thuật Số Không cho người lớn"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="/assets/fb/real_adults_easel.jpg"
+                  alt="Không gian xưởng vẽ Mỹ Thuật Số Không với giá vẽ và tranh toan thực tế"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   loading="eager"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-zinc-950/5 to-transparent" />

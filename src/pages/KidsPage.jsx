@@ -160,9 +160,9 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden border-2 border-zinc-900 shadow-[6px_6px_0px_#18181B] bg-amber-100">
                 <img
-                  src="/assets/fb/studio_moment.webp"
-                  alt="Cô giáo hướng dẫn bé tự tin sáng tạo tại Lớp Vẽ Số Không"
-                  className="w-full h-80 sm:h-96 object-cover"
+                  src="/assets/fb/real_kids_guided.jpg"
+                  alt="Giáo viên hướng dẫn sát sao các bé tại Lớp Vẽ Số Không"
+                  className="w-full h-80 sm:h-96 object-cover object-center"
                 />
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-3.5 rounded-2xl border border-amber-200 shadow-md flex items-center justify-between">
                   <div>
