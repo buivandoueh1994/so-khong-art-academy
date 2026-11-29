@@ -2,7 +2,8 @@
 
 > **Mỹ thuật phát triển tư duy – Ươm mầm tài năng hội họa**  
 > Fanpage chính thức: https://www.facebook.com/lopvesokhong  
-> Live Website: https://so-khong-art-academy.vercel.app
+> Live Website: https://mythuatsokhong.com
+> Hệ Thống Quản Lý Nội Bộ: https://app.mythuatsokhong.com
 
 ---
 
