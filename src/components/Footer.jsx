@@ -13,11 +13,11 @@ export const Footer = ({ onOpenTrialModal }) => {
   ];
 
   return (
-    <footer className="bg-charcoal-900 text-stone-300 pt-16 pb-12 border-t-4 border-amber-400">
+    <footer className="bg-zinc-900 text-stone-300 pt-16 pb-12 border-t-4 border-amber-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Footer Banner */}
-        <div className="bg-charcoal-800 rounded-3xl p-6 sm:p-8 border border-stone-700 mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-zinc-800 rounded-3xl p-6 sm:p-8 border border-stone-700 mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="relative flex-shrink-0">
               <BrandStamp className="w-14 h-14" />
@@ -101,7 +101,7 @@ export const Footer = ({ onOpenTrialModal }) => {
                 href={STUDIO_BRAND.messengerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal-800 hover:bg-stone-700 text-amber-300 border border-stone-700 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-stone-700 text-amber-300 border border-stone-700 text-xs font-bold transition-colors"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Nhắn Messenger</span>
@@ -119,7 +119,7 @@ export const Footer = ({ onOpenTrialModal }) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {branchGroups.map((group, i) => (
                 <div key={i} className="space-y-3">
-                  <span className="text-xs font-black text-white bg-charcoal-800 px-2.5 py-0.5 rounded-md border border-stone-700 inline-block">
+                  <span className="text-xs font-black text-white bg-zinc-800 px-2.5 py-0.5 rounded-md border border-stone-700 inline-block">
                     {group.city}
                   </span>
                   {group.items.map((item) => (

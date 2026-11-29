@@ -104,7 +104,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
 
               <h1 className="text-3xl sm:text-5xl font-heading font-black text-charcoal-900 tracking-tight leading-tight mb-4">
                 Giúp Con Rời Xa Màn Hình – <br />
-                <span className="text-amber-600 underline decoration-amber-300 decoration-wavy">
+                <span className="text-[#D1089E] underline decoration-amber-300 decoration-wavy">
                   Tự Tin Từng Nét Vẽ
                 </span>
               </h1>
@@ -140,7 +140,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     const el = document.getElementById('form-dang-ky-be');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-4 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_#18181B] hover:shadow-[5px_5px_0px_#18181B] hover:-translate-y-0.5 transition-all flex items-center gap-2"
+                  className="px-6 py-4 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181B] hover:shadow-[5px_5px_0px_#18181B] hover:-translate-y-0.5 transition-all flex items-center gap-2"
                 >
                   <span>Đăng ký học thử miễn phí (0đ)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -158,7 +158,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
 
             {/* Right Hero Image Card */}
             <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] bg-amber-100">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-zinc-900 shadow-[6px_6px_0px_#18181B] bg-amber-100">
                 <img
                   src="/assets/fb/studio_moment.webp"
                   alt="Cô giáo hướng dẫn bé tự tin sáng tạo tại Lớp Vẽ Số Không"
@@ -212,7 +212,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   onClick={() => setSelectedAgeGroup(group.id)}
                   className={`px-5 py-2.5 rounded-2xl font-heading font-bold text-xs sm:text-sm transition-all border-2 ${
                     selectedAgeGroup === group.id
-                      ? 'bg-brand-400 text-charcoal-900 border-charcoal-900 shadow-[3px_3px_0px_#18181B] -translate-y-0.5'
+                      ? 'bg-brand-400 text-charcoal-900 border-zinc-900 shadow-[3px_3px_0px_#18181B] -translate-y-0.5'
                       : 'bg-stone-50 text-charcoal-700 border-stone-200 hover:bg-amber-50'
                   }`}
                 >
@@ -224,7 +224,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
 
           {/* Age Group Detail Card */}
           {currentProgram && (
-            <div className="bg-[#FFFDF9] rounded-3xl border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] p-6 sm:p-10 max-w-4xl mx-auto animate-fadeIn">
+            <div className="bg-[#FFFDF9] rounded-3xl border-2 border-zinc-900 shadow-[6px_6px_0px_#18181B] p-6 sm:p-10 max-w-4xl mx-auto animate-fadeIn">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-200">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -284,7 +284,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     const el = document.getElementById('form-dang-ky-be');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto px-6 py-3 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-xl border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B]"
+                  className="w-full sm:w-auto px-6 py-3 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-xl border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B]"
                 >
                   Đăng ký thử {currentProgram.levelCode} ({currentProgram.age})
                 </button>
@@ -351,7 +351,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
       {/* Form Đăng Ký Học Thử Riêng Cho Bé */}
       <section id="form-dang-ky-be" className="py-16 bg-gradient-to-b from-white to-amber-50/70 border-t border-amber-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border-2 border-charcoal-900 shadow-[8px_8px_0px_#18181B] p-6 sm:p-10">
+          <div className="bg-white rounded-3xl border-2 border-zinc-900 shadow-[8px_8px_0px_#18181B] p-6 sm:p-10">
             
             <div className="text-center mb-8">
               <span className="inline-block bg-brand-400 text-charcoal-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2">
@@ -395,7 +395,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
                     placeholder="VD: Mẹ bé Minh An (7 tuổi)"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                      errors.parentName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                      errors.parentName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                     }`}
                   />
                   {errors.parentName && <p className="text-red-500 text-xs mt-1">{errors.parentName}</p>}
@@ -411,7 +411,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="VD: 0345 717 689"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                      errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                      errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                     }`}
                   />
                   {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
@@ -429,7 +429,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                         onClick={() => setFormData({ ...formData, childAge: g.id })}
                         className={`p-2.5 rounded-xl border-2 text-xs font-bold transition-all ${
                           formData.childAge === g.id
-                            ? 'border-charcoal-900 bg-amber-200 shadow-[2px_2px_0px_#18181B]'
+                            ? 'border-zinc-900 bg-amber-200 shadow-[2px_2px_0px_#18181B]'
                             : 'border-stone-200 bg-stone-50 text-charcoal-700'
                         }`}
                       >
@@ -448,7 +448,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     <select
                       value={formData.branch}
                       onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                     >
                       {STUDIO_BRANCHES.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -465,7 +465,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     <select
                       value={formData.preferredSchedule}
                       onChange={(e) => setFormData({ ...formData, preferredSchedule: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                     >
                       <option value="afternoon-1">Chiều 14:30 – 16:30 (T3–CN)</option>
                       <option value="afternoon-2">Chiều 17:00 – 19:00 (T3–CN)</option>
@@ -479,7 +479,7 @@ export const KidsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="w-full py-4 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_#18181B] hover:shadow-[5px_5px_0px_#18181B] transition-all uppercase tracking-wider"
+                    className="w-full py-4 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#18181B] hover:shadow-[5px_5px_0px_#18181B] transition-all uppercase tracking-wider"
                   >
                     XÁC NHẬN GIỮ CHỖ HỌC THỬ CHO BÉ (0Đ)
                   </button>

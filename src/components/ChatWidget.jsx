@@ -220,7 +220,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
         )}
 
         {!isOpen && showTeaser && (
-          <div className="bg-white rounded-2xl p-2.5 pr-7 border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] max-w-[240px] text-xs relative mb-1 animate-fadeIn">
+          <div className="bg-white rounded-2xl p-2.5 pr-7 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] max-w-[240px] text-xs relative mb-1 animate-fadeIn">
             <button
               onClick={() => setShowTeaser(false)}
               className="absolute top-1.5 right-1.5 text-stone-400 hover:text-charcoal-900 p-0.5"
@@ -244,7 +244,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                 setIsSpeedDialOpen(false);
                 onOpenTrialModal();
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs rounded-full border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B] hover:shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs rounded-full border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B] hover:shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 transition-all"
               title="Đăng ký suất học thử 0đ"
             >
               <Sparkles className="w-3.5 h-3.5 text-charcoal-900 flex-shrink-0" />
@@ -281,7 +281,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
           {!isOpen && (
             <button
               onClick={() => setIsSpeedDialOpen(!isSpeedDialOpen)}
-              className={`w-9 h-9 rounded-full border-2 border-charcoal-900 flex items-center justify-center transition-all ${
+              className={`w-9 h-9 rounded-full border-2 border-zinc-900 flex items-center justify-center transition-all ${
                 isSpeedDialOpen
                   ? 'bg-charcoal-900 text-white rotate-45 shadow-[2px_2px_0px_#18181B]'
                   : 'bg-white hover:bg-stone-100 text-charcoal-800 shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5'
@@ -295,7 +295,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
 
           <button
             onClick={() => (isOpen ? setIsOpen(false) : handleOpen())}
-            className={`group relative flex items-center gap-2 p-3 sm:px-4 sm:py-3 rounded-full border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] hover:shadow-[4px_4px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all ${
+            className={`group relative flex items-center gap-2 p-3 sm:px-4 sm:py-3 rounded-full border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] hover:shadow-[4px_4px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all ${
               isOpen ? 'bg-charcoal-900 text-amber-300' : 'bg-brand-400 hover:bg-brand-300 text-charcoal-900'
             }`}
             aria-label={isOpen ? 'Đóng cửa sổ chat' : 'Mở chatbot tư vấn'}
@@ -323,9 +323,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
       </aside>
 
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[390px] h-[540px] max-h-[82vh] bg-[#FFFDF9] rounded-3xl border-2 border-charcoal-900 shadow-[8px_8px_0px_0px_#18181B] flex flex-col overflow-hidden animate-fadeIn">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[390px] h-[540px] max-h-[82vh] bg-[#FFFDF9] rounded-3xl border-2 border-zinc-900 shadow-[8px_8px_0px_0px_#18181B] flex flex-col overflow-hidden animate-fadeIn">
           
-          <div className="bg-gradient-to-r from-brand-300 via-amber-200 to-yellow-100 p-3.5 border-b-2 border-charcoal-900 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-brand-300 via-amber-200 to-yellow-100 p-3.5 border-b-2 border-zinc-900 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="relative">
                 <BrandStamp className="w-8 h-8" />
@@ -433,7 +433,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                         placeholder="Họ tên phụ huynh hoặc học viên..."
                         value={leadFormData.name}
                         onChange={(e) => setLeadFormData({ ...leadFormData, name: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-charcoal-900"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
                       />
 
                       <input
@@ -442,7 +442,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                         required
                         value={leadFormData.phone}
                         onChange={(e) => setLeadFormData({ ...leadFormData, phone: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-charcoal-900"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
                       />
 
                       <div className="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -451,7 +451,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                           onClick={() => setLeadFormData({ ...leadFormData, audience: 'kids' })}
                           className={`py-1 px-1.5 rounded-lg border font-bold transition-all text-center ${
                             leadFormData.audience === 'kids'
-                              ? 'bg-amber-400 text-charcoal-900 border-charcoal-900'
+                              ? 'bg-amber-400 text-charcoal-900 border-zinc-900'
                               : 'bg-white text-charcoal-700 border-stone-200'
                           }`}
                         >
@@ -535,13 +535,13 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Nhắn câu hỏi hoặc số điện thoại..."
-                className="flex-1 px-3 py-2 text-xs rounded-xl border border-stone-300 outline-none focus:border-charcoal-900 bg-stone-50/60"
+                className="flex-1 px-3 py-2 text-xs rounded-xl border border-stone-300 outline-none focus:border-zinc-900 bg-stone-50/60"
               />
 
               <button
                 type="submit"
                 disabled={!inputValue.trim() || isTyping}
-                className="w-9 h-9 rounded-xl bg-brand-400 hover:bg-brand-300 disabled:opacity-50 text-charcoal-900 flex items-center justify-center transition-all flex-shrink-0 shadow-sm border border-charcoal-900"
+                className="w-9 h-9 rounded-xl bg-brand-400 hover:bg-brand-300 disabled:opacity-50 text-charcoal-900 flex items-center justify-center transition-all flex-shrink-0 shadow-sm border border-zinc-900"
               >
                 <Send className="w-4 h-4" />
               </button>

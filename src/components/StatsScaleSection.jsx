@@ -74,7 +74,7 @@ export const StatsScaleSection = () => {
 
           <h2 className="text-2xl sm:text-4xl font-heading font-black tracking-tight text-charcoal-900 leading-tight">
             Mỹ Thuật Phát Triển Tư Duy <br className="hidden sm:block" />
-            <span className="text-amber-700 underline decoration-amber-400 decoration-wavy">
+            <span className="text-[#D1089E] underline decoration-amber-400 decoration-wavy">
               Ươm Mầm Tài Năng Hội Họa
             </span>
           </h2>
@@ -91,7 +91,7 @@ export const StatsScaleSection = () => {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-3xl p-5 sm:p-6 border-2 border-stone-200/90 hover:border-charcoal-900 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[5px_5px_0px_0px_#18181B] flex flex-col items-center text-center group"
+                className="bg-white rounded-3xl p-5 sm:p-6 border-2 border-stone-200/90 hover:border-zinc-900 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[5px_5px_0px_0px_#18181B] flex flex-col items-center text-center group"
               >
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 border ${item.accent} transition-transform group-hover:scale-110 group-hover:rotate-6`}>
                   <Icon className="w-6 h-6" />
@@ -114,7 +114,7 @@ export const StatsScaleSection = () => {
         </div>
 
         {/* Studio Highlights & Real Moment Banner */}
-        <div className="bg-stone-900 text-stone-100 rounded-3xl lg:rounded-[36px] p-8 sm:p-10 border-2 border-charcoal-900 shadow-[8px_8px_0px_0px_#FACC15] relative overflow-hidden">
+        <div className="bg-stone-900 text-stone-100 rounded-3xl lg:rounded-[36px] p-8 sm:p-10 border-2 border-zinc-900 shadow-[8px_8px_0px_0px_#FACC15] relative overflow-hidden">
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-400/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

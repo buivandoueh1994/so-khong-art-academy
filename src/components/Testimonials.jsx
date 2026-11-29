@@ -96,7 +96,7 @@ export const Testimonials = () => {
               onClick={() => setFilter('parent')}
               className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                 filter === 'parent'
-                  ? 'bg-amber-400 text-charcoal-900 shadow-sm border border-charcoal-900'
+                  ? 'bg-amber-400 text-charcoal-900 shadow-sm border border-zinc-900'
                   : 'bg-white text-charcoal-700 hover:bg-amber-100 border border-amber-200'
               }`}
             >
@@ -120,7 +120,7 @@ export const Testimonials = () => {
           {filteredReviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-amber-200/90 hover:border-charcoal-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col justify-between relative"
+              className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-amber-200/90 hover:border-zinc-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col justify-between relative"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

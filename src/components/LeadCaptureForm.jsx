@@ -121,7 +121,7 @@ export const LeadCaptureForm = ({
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="bg-white rounded-3xl lg:rounded-[36px] border-2 border-charcoal-900 shadow-[8px_8px_0px_0px_#18181B] overflow-hidden">
+        <div className="bg-white rounded-3xl lg:rounded-[36px] border-2 border-zinc-900 shadow-[8px_8px_0px_0px_#18181B] overflow-hidden">
           
           <div className="grid grid-cols-1 lg:grid-cols-12">
             
@@ -235,7 +235,7 @@ export const LeadCaptureForm = ({
                       className={`w-full px-4 py-3 rounded-xl border-2 text-sm transition-all outline-none ${
                         errors.fullName
                           ? 'border-red-500 bg-red-50/50 focus:border-red-600'
-                          : 'border-stone-300 focus:border-charcoal-900 focus:bg-amber-50/20'
+                          : 'border-stone-300 focus:border-zinc-900 focus:bg-amber-50/20'
                       }`}
                     />
                     {errors.fullName && (
@@ -256,7 +256,7 @@ export const LeadCaptureForm = ({
                       className={`w-full px-4 py-3 rounded-xl border-2 text-sm transition-all outline-none ${
                         errors.phone
                           ? 'border-red-500 bg-red-50/50 focus:border-red-600'
-                          : 'border-stone-300 focus:border-charcoal-900 focus:bg-amber-50/20'
+                          : 'border-stone-300 focus:border-zinc-900 focus:bg-amber-50/20'
                       }`}
                     />
                     {errors.phone && (
@@ -275,7 +275,7 @@ export const LeadCaptureForm = ({
                         onClick={() => handleInputChange('course', 'kids')}
                         className={`p-3 rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
                           formData.course === 'kids'
-                            ? 'border-charcoal-900 bg-amber-100 shadow-[3px_3px_0px_#18181B]'
+                            ? 'border-zinc-900 bg-amber-100 shadow-[3px_3px_0px_#18181B]'
                             : 'border-stone-200 bg-stone-50 hover:bg-stone-100'
                         }`}
                       >
@@ -290,7 +290,7 @@ export const LeadCaptureForm = ({
                         onClick={() => handleInputChange('course', 'adults')}
                         className={`p-3 rounded-2xl border-2 text-left transition-all flex flex-col justify-between ${
                           formData.course === 'adults'
-                            ? 'border-charcoal-900 bg-stone-900 text-amber-300 shadow-[3px_3px_0px_#FACC15]'
+                            ? 'border-zinc-900 bg-stone-900 text-amber-300 shadow-[3px_3px_0px_#FACC15]'
                             : 'border-stone-200 bg-stone-50 hover:bg-stone-100 text-charcoal-900'
                         }`}
                       >
@@ -313,7 +313,7 @@ export const LeadCaptureForm = ({
                       <select
                         value={formData.branch}
                         onChange={(e) => handleInputChange('branch', e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                        className="w-full px-3 py-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                       >
                         {STUDIO_BRANCHES.map((b) => (
                           <option key={b.id} value={b.id}>
@@ -331,7 +331,7 @@ export const LeadCaptureForm = ({
                       <select
                         value={formData.preferredTime}
                         onChange={(e) => handleInputChange('preferredTime', e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                        className="w-full px-3 py-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                       >
                         <option value="afternoon-1">Chiều 14:30 – 16:30 (T3–CN)</option>
                         <option value="afternoon-2">Chiều 17:00 – 19:00 (T3–CN)</option>
@@ -346,7 +346,7 @@ export const LeadCaptureForm = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 px-6 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_0px_#18181B] hover:shadow-[6px_6px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 uppercase tracking-wide disabled:opacity-70"
+                      className="w-full py-4 px-6 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_0px_#18181B] hover:shadow-[6px_6px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 uppercase tracking-wide disabled:opacity-70"
                     >
                       {isSubmitting ? (
                         <span>Đang ghi nhận thông tin...</span>

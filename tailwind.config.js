@@ -25,12 +25,13 @@ export default {
           200: '#fff6e0',
           300: '#feecb8',
         },
+        // Bảng màu chữ hồng tím (Magenta) đồng bộ theo yêu cầu khách hàng
         charcoal: {
-          900: '#18181b',
-          800: '#27272a',
-          700: '#3f3f46',
-          600: '#52525b',
-          500: '#71717a',
+          900: '#B00484',
+          800: '#980873',
+          700: '#8D2672',
+          600: '#9B4E85',
+          500: '#A86E98',
         }
       },
       fontFamily: {

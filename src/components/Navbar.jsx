@@ -91,7 +91,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               onClick={() => handleNavClick('kids')}
               className={`px-3 py-1.5 text-xs xl:text-sm font-bold rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 currentView === 'kids'
-                  ? 'bg-brand-400 text-charcoal-900 shadow-sm border border-charcoal-900'
+                  ? 'bg-brand-400 text-charcoal-900 shadow-sm border border-zinc-900'
                   : 'text-charcoal-800 hover:text-charcoal-900 hover:bg-amber-100/70'
               }`}
             >
@@ -148,7 +148,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
             
             <button
               onClick={onOpenTrialModal}
-              className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-full border-2 border-charcoal-900 shadow-[2px_2px_0px_0px_#18181B] hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
+              className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-full border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181B] hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-charcoal-900 flex-shrink-0" />
               <span>Đăng ký học thử (0đ)</span>
@@ -250,7 +250,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
                   setMobileMenuOpen(false);
                   onOpenTrialModal();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-brand-400 text-charcoal-900 font-bold rounded-xl border-2 border-charcoal-900 shadow-[2px_2px_0px_0px_#18181B]"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-brand-400 text-charcoal-900 font-bold rounded-xl border-2 border-zinc-900 shadow-[2px_2px_0px_0px_#18181B]"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Đăng ký học thử miễn phí (0đ)</span>

@@ -115,7 +115,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/65 via-charcoal-900/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/65 via-zinc-950/10 to-transparent" />
                 
                 <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-amber-200 shadow-sm flex items-center gap-2 transform-gpu">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_6px_#10B981]" />
@@ -124,7 +124,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
                   </span>
                 </div>
 
-                <div className="absolute top-3 right-3 bg-amber-400 text-charcoal-900 text-[11px] font-extrabold px-2.5 py-1 rounded-lg border border-charcoal-900 shadow-[2px_2px_0px_#18181B]">
+                <div className="absolute top-3 right-3 bg-amber-400 text-charcoal-900 text-[11px] font-extrabold px-2.5 py-1 rounded-lg border border-zinc-900 shadow-[2px_2px_0px_#18181B]">
                   Ưu đãi đến 25%
                 </div>
               </div>
@@ -133,7 +133,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
             <div className="mt-4 pt-1 space-y-2 relative z-10">
               <button
                 onClick={onNavigateKids}
-                className="group w-full py-3.5 sm:py-4 px-6 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_0px_#18181B] hover:shadow-[5px_5px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 text-center"
+                className="group w-full py-3.5 sm:py-4 px-6 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_0px_#18181B] hover:shadow-[5px_5px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 text-center"
               >
                 <span>Xem Lộ Trình "Thành Họa Sĩ" (4–15t)</span>
                 <ArrowRight className="w-5 h-5 text-charcoal-900 group-hover:translate-x-1 transition-transform" />
@@ -142,7 +142,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
               <div className="text-center pt-0.5">
                 <button
                   onClick={() => onSelectAudience('kids')}
-                  className="text-xs font-bold text-amber-900/85 hover:text-charcoal-900 transition-colors inline-flex items-center gap-1.5 underline decoration-amber-400 underline-offset-4"
+                  className="text-xs font-bold text-charcoal-800 hover:text-charcoal-900 transition-colors inline-flex items-center gap-1.5 underline decoration-amber-400 underline-offset-4"
                 >
                   <span>Hoặc Đăng ký học thử &amp; kiểm tra năng khiếu 0đ cho bé</span>
                   <span className="text-amber-600 font-extrabold">→</span>
@@ -195,7 +195,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/65 via-charcoal-900/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/65 via-zinc-950/10 to-transparent" />
                 
                 <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-stone-200 shadow-sm flex items-center gap-2 transform-gpu">
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_6px_#F59E0B]" />
@@ -213,7 +213,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
             <div className="mt-4 pt-1 space-y-2 relative z-10">
               <button
                 onClick={onNavigateAdults}
-                className="group w-full py-3.5 sm:py-4 px-6 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_0px_#FACC15] hover:shadow-[5px_5px_0px_0px_#FACC15] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 text-center"
+                className="group w-full py-3.5 sm:py-4 px-6 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_0px_#FACC15] hover:shadow-[5px_5px_0px_0px_#FACC15] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 text-center"
               >
                 <span>Khám phá Lớp Người Lớn &amp; Online</span>
                 <ArrowRight className="w-5 h-5 text-amber-300 group-hover:translate-x-1 transition-transform" />
@@ -222,7 +222,7 @@ export const HeroSplit = ({ onSelectAudience, onNavigateKids, onNavigateAdults }
               <div className="text-center pt-0.5">
                 <button
                   onClick={() => onSelectAudience('adults')}
-                  className="text-xs font-bold text-stone-600 hover:text-charcoal-900 transition-colors inline-flex items-center gap-1.5 underline decoration-stone-300 underline-offset-4"
+                  className="text-xs font-bold text-charcoal-700 hover:text-charcoal-900 transition-colors inline-flex items-center gap-1.5 underline decoration-amber-400 underline-offset-4"
                 >
                   <span>Hoặc Đăng ký buổi trải nghiệm miễn phí (0đ)</span>
                   <span className="text-amber-600 font-extrabold">→</span>

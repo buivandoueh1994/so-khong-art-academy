@@ -152,7 +152,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
 
               <h1 className="text-3xl sm:text-5xl font-heading font-black text-charcoal-900 tracking-tight leading-tight mb-4">
                 Vẽ Đẹp Không Cần Năng Khiếu <br />
-                <span className="text-amber-700 underline decoration-amber-400 decoration-wavy">
+                <span className="text-[#D1089E] underline decoration-amber-400 decoration-wavy">
                   Bắt Đầu Từ Con Số 0
                 </span>
               </h1>
@@ -186,7 +186,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     const el = document.getElementById('form-dang-ky-nguoi-lon');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-4 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_#FACC15] hover:shadow-[5px_5px_0px_#FACC15] hover:-translate-y-0.5 transition-all flex items-center gap-2"
+                  className="px-6 py-4 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#FACC15] hover:shadow-[5px_5px_0px_#FACC15] hover:-translate-y-0.5 transition-all flex items-center gap-2"
                 >
                   <span>Đăng ký học thử miễn phí (0đ)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -203,7 +203,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             </div>
 
             <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] bg-stone-100">
+              <div className="relative rounded-3xl overflow-hidden border-2 border-zinc-900 shadow-[6px_6px_0px_#18181B] bg-stone-100">
                 <img
                   src="/assets/hero_adults.jpg"
                   alt="Không gian Mỹ Thuật Số Không cho người lớn"
@@ -247,7 +247,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   onClick={() => setSelectedMedium(m.id)}
                   className={`px-4 sm:px-5 py-2.5 rounded-2xl font-heading font-bold text-xs sm:text-sm transition-all border-2 ${
                     selectedMedium === m.id
-                      ? 'bg-charcoal-900 text-amber-300 border-charcoal-900 shadow-[3px_3px_0px_#FACC15] -translate-y-0.5'
+                      ? 'bg-charcoal-900 text-amber-300 border-zinc-900 shadow-[3px_3px_0px_#FACC15] -translate-y-0.5'
                       : 'bg-stone-50 text-charcoal-700 border-stone-200 hover:bg-stone-100'
                   }`}
                 >
@@ -258,7 +258,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
           </div>
 
           {currentMedium && (
-            <div className="bg-[#FFFDF9] rounded-3xl border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] p-6 sm:p-10 max-w-4xl mx-auto animate-fadeIn">
+            <div className="bg-[#FFFDF9] rounded-3xl border-2 border-zinc-900 shadow-[6px_6px_0px_#18181B] p-6 sm:p-10 max-w-4xl mx-auto animate-fadeIn">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-200">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -306,7 +306,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     const el = document.getElementById('form-dang-ky-nguoi-lon');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="w-full sm:w-auto px-6 py-3 bg-charcoal-900 text-amber-300 font-heading font-black text-xs sm:text-sm rounded-xl border border-charcoal-900 hover:bg-charcoal-800 shadow-[3px_3px_0px_#FACC15]"
+                  className="w-full sm:w-auto px-6 py-3 bg-charcoal-900 text-amber-300 font-heading font-black text-xs sm:text-sm rounded-xl border border-zinc-900 hover:bg-charcoal-800 shadow-[3px_3px_0px_#FACC15]"
                 >
                   Đăng ký thử chất liệu này
                 </button>
@@ -370,7 +370,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
       {/* Form Đăng Ký Trải Nghiệm Riêng Người Lớn */}
       <section id="form-dang-ky-nguoi-lon" className="py-16 bg-gradient-to-b from-white to-stone-100 border-t border-stone-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border-2 border-charcoal-900 shadow-[8px_8px_0px_#18181B] p-6 sm:p-10">
+          <div className="bg-white rounded-3xl border-2 border-zinc-900 shadow-[8px_8px_0px_#18181B] p-6 sm:p-10">
             
             <div className="text-center mb-8">
               <span className="inline-block bg-charcoal-900 text-amber-300 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2">
@@ -414,7 +414,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="VD: Nguyễn Thảo My"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                      errors.fullName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                      errors.fullName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                     }`}
                   />
                   {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
@@ -430,7 +430,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="VD: 0345 717 689"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                      errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                      errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                     }`}
                   />
                   {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
@@ -448,7 +448,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                         onClick={() => setFormData({ ...formData, medium: m.id })}
                         className={`p-2.5 rounded-xl border-2 text-xs font-bold transition-all text-left ${
                           formData.medium === m.id
-                            ? 'border-charcoal-900 bg-stone-900 text-amber-300 shadow-[2px_2px_0px_#FACC15]'
+                            ? 'border-zinc-900 bg-stone-900 text-amber-300 shadow-[2px_2px_0px_#FACC15]'
                             : 'border-stone-200 bg-stone-50 text-charcoal-700'
                         }`}
                       >
@@ -466,7 +466,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     <select
                       value={formData.branch}
                       onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                     >
                       {STUDIO_BRANCHES.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -483,7 +483,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     <select
                       value={formData.preferredTime}
                       onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                      className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                     >
                       <option value="evening">Ca tối 19:00 – 21:00 (T3–T6)</option>
                       <option value="afternoon-1">Ca chiều 14:30 – 16:30 (T3–CN)</option>
@@ -497,7 +497,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="w-full py-4 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_#FACC15] hover:shadow-[5px_5px_0px_#FACC15] transition-all uppercase tracking-wider"
+                    className="w-full py-4 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-zinc-900 shadow-[4px_4px_0px_#FACC15] hover:shadow-[5px_5px_0px_#FACC15] transition-all uppercase tracking-wider"
                   >
                     XÁC NHẬN GIỮ CHỖ TRẢI NGHIỆM (0Đ)
                   </button>

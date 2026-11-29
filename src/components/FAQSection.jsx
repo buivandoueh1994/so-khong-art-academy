@@ -57,7 +57,7 @@ export const FAQSection = () => {
                 key={idx}
                 className={`rounded-2xl border-2 transition-all overflow-hidden ${
                   isOpen
-                    ? 'border-charcoal-900 bg-amber-50/40 shadow-[3px_3px_0px_#18181B]'
+                    ? 'border-zinc-900 bg-amber-50/40 shadow-[3px_3px_0px_#18181B]'
                     : 'border-stone-200 bg-white hover:border-stone-400'
                 }`}
               >

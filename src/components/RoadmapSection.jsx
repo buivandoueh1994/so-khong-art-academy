@@ -95,7 +95,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
             
             <h2 className="text-2xl sm:text-4xl font-heading font-black tracking-tight text-charcoal-900 leading-tight">
               Lộ trình phát triển riêng biệt <br className="hidden sm:block" />
-              <span className="relative inline-block text-amber-600">
+              <span className="relative inline-block text-[#D1089E]">
                 cho từng học viên
                 <UnderlineDoodle className="absolute -bottom-2 left-0 w-full text-amber-400" />
               </span>
@@ -109,7 +109,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
           <div className="flex-shrink-0">
             <button
               onClick={onOpenTrialModal}
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm rounded-2xl border-2 border-charcoal-900 shadow-[3px_3px_0px_0px_#18181B] hover:shadow-[4px_4px_0px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm rounded-2xl border-2 border-zinc-900 shadow-[3px_3px_0px_0px_#18181B] hover:shadow-[4px_4px_0px_0px_#18181B] hover:-translate-y-0.5 transition-all"
             >
               <span>Kiểm tra năng khiếu miễn phí</span>
               <ArrowRight className="w-4 h-4 text-charcoal-900" />
@@ -126,7 +126,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider bg-amber-400 text-charcoal-900 px-2.5 py-0.5 rounded-full border border-charcoal-900">
+                  <span className="text-[11px] font-black uppercase tracking-wider bg-amber-400 text-charcoal-900 px-2.5 py-0.5 rounded-full border border-zinc-900">
                     {lvl.levelCode}: {lvl.name}
                   </span>
                   <span className="text-xs font-bold text-amber-800">{lvl.age}</span>
@@ -150,8 +150,8 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
                 onClick={() => setActiveStep(idx)}
                 className={`group cursor-pointer relative bg-white rounded-3xl p-5 border-2 transition-all duration-300 flex flex-col justify-between ${
                   isSelected
-                    ? 'border-charcoal-900 shadow-[5px_5px_0px_0px_#18181B] -translate-y-2'
-                    : 'border-amber-200/90 hover:border-charcoal-900 hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-1'
+                    ? 'border-zinc-900 shadow-[5px_5px_0px_0px_#18181B] -translate-y-2'
+                    : 'border-amber-200/90 hover:border-zinc-900 hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-1'
                 }`}
               >
                 {idx < steps.length - 1 && (
@@ -162,7 +162,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
 
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-8 h-8 rounded-full bg-amber-400 text-charcoal-900 font-heading font-black text-sm flex items-center justify-center border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]">
+                    <div className="w-8 h-8 rounded-full bg-amber-400 text-charcoal-900 font-heading font-black text-sm flex items-center justify-center border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B]">
                       {item.step}
                     </div>
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-charcoal-800 px-2 py-0.5 rounded-full border border-amber-200">
@@ -210,7 +210,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
                 key={idx}
                 className="bg-white rounded-2xl p-5 border-2 border-amber-200/90 shadow-sm relative pl-14"
               >
-                <div className="absolute left-4 top-5 w-8 h-8 rounded-full bg-amber-400 text-charcoal-900 font-heading font-black text-sm flex items-center justify-center border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]">
+                <div className="absolute left-4 top-5 w-8 h-8 rounded-full bg-amber-400 text-charcoal-900 font-heading font-black text-sm flex items-center justify-center border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B]">
                   {item.step}
                 </div>
 
@@ -244,7 +244,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
         {/* Bottom Banner callout */}
         <div className="mt-10 bg-amber-100/70 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-400 border-2 border-charcoal-900 flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#18181B]">
+            <div className="w-12 h-12 rounded-2xl bg-amber-400 border-2 border-zinc-900 flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#18181B]">
               <Sparkles className="w-6 h-6 text-charcoal-900" />
             </div>
             <div>
@@ -259,7 +259,7 @@ export const RoadmapSection = ({ onOpenTrialModal }) => {
 
           <button
             onClick={onOpenTrialModal}
-            className="flex-shrink-0 w-full sm:w-auto px-6 py-3 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-bold text-sm rounded-xl border border-charcoal-900 shadow-sm transition-all"
+            className="flex-shrink-0 w-full sm:w-auto px-6 py-3 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-bold text-sm rounded-xl border border-zinc-900 shadow-sm transition-all"
           >
             Đăng ký học thử ngay (0đ)
           </button>

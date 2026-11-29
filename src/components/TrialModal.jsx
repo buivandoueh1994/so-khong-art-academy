@@ -96,11 +96,11 @@ export const TrialModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal-900/70 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-white rounded-3xl border-2 border-charcoal-900 shadow-[8px_8px_0px_0px_#18181B] overflow-hidden"
+        className="relative w-full max-w-lg bg-white rounded-3xl border-2 border-zinc-900 shadow-[8px_8px_0px_0px_#18181B] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -111,7 +111,7 @@ export const TrialModal = ({
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-gradient-to-r from-brand-300 via-amber-200 to-yellow-100 p-6 border-b-2 border-charcoal-900">
+        <div className="bg-gradient-to-r from-brand-300 via-amber-200 to-yellow-100 p-6 border-b-2 border-zinc-900">
           <div className="inline-flex items-center gap-1.5 bg-charcoal-900 text-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
             <Sparkles className="w-3 h-3" />
             Học Thử Miễn Phí (0đ) • Ưu Đãi Đến {STUDIO_BRAND.promoDiscount}
@@ -141,7 +141,7 @@ export const TrialModal = ({
                   setIsSubmitted(false);
                   onClose();
                 }}
-                className="w-full py-3 bg-charcoal-900 text-amber-300 font-bold text-xs rounded-xl border border-charcoal-900"
+                className="w-full py-3 bg-charcoal-900 text-amber-300 font-bold text-xs rounded-xl border border-zinc-900"
               >
                 Đóng cửa sổ
               </button>
@@ -162,7 +162,7 @@ export const TrialModal = ({
                   }}
                   placeholder="VD: Mẹ bé An (6 tuổi) / Nguyễn Thảo My"
                   className={`w-full px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                    errors.fullName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                    errors.fullName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                   }`}
                 />
                 {errors.fullName && <p className="text-red-500 text-[11px] mt-0.5">{errors.fullName}</p>}
@@ -182,7 +182,7 @@ export const TrialModal = ({
                   }}
                   placeholder="VD: 0345 717 689"
                   className={`w-full px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm outline-none ${
-                    errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
+                    errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-zinc-900'
                   }`}
                 />
                 {errors.phone && <p className="text-red-500 text-[11px] mt-0.5">{errors.phone}</p>}
@@ -199,7 +199,7 @@ export const TrialModal = ({
                     onClick={() => setFormData({ ...formData, course: 'kids' })}
                     className={`py-2 px-3 rounded-xl border-2 text-xs font-bold transition-all text-left ${
                       formData.course === 'kids'
-                        ? 'border-charcoal-900 bg-amber-100 shadow-[2px_2px_0px_#18181B]'
+                        ? 'border-zinc-900 bg-amber-100 shadow-[2px_2px_0px_#18181B]'
                         : 'border-stone-200 text-charcoal-600'
                     }`}
                   >
@@ -210,7 +210,7 @@ export const TrialModal = ({
                     onClick={() => setFormData({ ...formData, course: 'adults' })}
                     className={`py-2 px-3 rounded-xl border-2 text-xs font-bold transition-all text-left ${
                       formData.course === 'adults'
-                        ? 'border-charcoal-900 bg-stone-900 text-amber-300 shadow-[2px_2px_0px_#FACC15]'
+                        ? 'border-zinc-900 bg-stone-900 text-amber-300 shadow-[2px_2px_0px_#FACC15]'
                         : 'border-stone-200 text-charcoal-600'
                     }`}
                   >
@@ -227,7 +227,7 @@ export const TrialModal = ({
                 <select
                   value={formData.branch}
                   onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-zinc-900"
                 >
                   {STUDIO_BRANCHES.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -241,7 +241,7 @@ export const TrialModal = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm rounded-xl border-2 border-charcoal-900 shadow-[3px_3px_0px_0px_#18181B] hover:shadow-[4px_4px_0px_0px_#18181B] transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
+                  className="w-full py-3.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-sm rounded-xl border-2 border-zinc-900 shadow-[3px_3px_0px_0px_#18181B] hover:shadow-[4px_4px_0px_0px_#18181B] transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
                 >
                   {isSubmitting ? 'Đang gửi...' : 'Xác nhận giữ chỗ (0đ)'}
                   <ArrowRight className="w-4 h-4" />

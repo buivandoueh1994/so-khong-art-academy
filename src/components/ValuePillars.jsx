@@ -60,7 +60,7 @@ export const ValuePillars = () => {
             return (
               <div
                 key={idx}
-                className="group relative bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border border-amber-200/70 hover:border-charcoal-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_#18181B] flex flex-col items-center text-center"
+                className="group relative bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border border-amber-200/70 hover:border-zinc-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-[3px_3px_0px_0px_#18181B] flex flex-col items-center text-center"
               >
                 <span className="absolute top-2 right-2.5 text-[11px] font-mono font-bold text-stone-600">
                   0{idx + 1}

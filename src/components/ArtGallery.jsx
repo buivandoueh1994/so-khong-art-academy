@@ -170,7 +170,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
               onClick={() => setActiveFilter('studio_fb')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
                 activeFilter === 'studio_fb'
-                  ? 'bg-brand-400 text-charcoal-900 shadow-md border-2 border-charcoal-900'
+                  ? 'bg-brand-400 text-charcoal-900 shadow-md border-2 border-zinc-900'
                   : 'bg-amber-50 text-charcoal-700 hover:bg-amber-100 border border-amber-200'
               }`}
             >
@@ -194,7 +194,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
           {filteredArtworks.map((art) => (
             <div
               key={art.id}
-              className="group bg-[#FFFDF9] rounded-3xl overflow-hidden border-2 border-amber-200/90 hover:border-charcoal-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col"
+              className="group bg-[#FFFDF9] rounded-3xl overflow-hidden border-2 border-amber-200/90 hover:border-zinc-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col"
             >
               <div
                 className="relative aspect-[4/4] sm:aspect-[5/4] overflow-hidden cursor-pointer bg-stone-100"
@@ -206,7 +206,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-charcoal-900/0 group-hover:bg-charcoal-900/30 transition-colors flex items-center justify-center">
+                <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/30 transition-colors flex items-center justify-center">
                   <span className="opacity-0 group-hover:opacity-100 bg-white text-charcoal-900 px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">
                     <Eye className="w-3.5 h-3.5" /> Phóng to xem chi tiết
                   </span>
@@ -269,7 +269,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
             href={STUDIO_BRAND.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-amber-50 text-charcoal-900 font-heading font-bold text-xs sm:text-sm rounded-2xl border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-amber-50 text-charcoal-900 font-heading font-bold text-xs sm:text-sm rounded-2xl border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 transition-all"
           >
             <span>Xem thêm hàng trăm tác phẩm mới nhất trên Fanpage Lớp vẽ số không</span>
             <ExternalLink className="w-4 h-4 text-amber-700" />
@@ -279,11 +279,11 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
         {/* Lightbox Modal */}
         {selectedArtwork && (
           <div
-            className="fixed inset-0 z-50 bg-charcoal-900/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setSelectedArtwork(null)}
           >
             <div
-              className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border-2 border-charcoal-900 shadow-2xl relative"
+              className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden border-2 border-zinc-900 shadow-2xl relative"
               onClick={e => e.stopPropagation()}
             >
               <button
@@ -332,7 +332,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                       setSelectedArtwork(null);
                       onOpenTrialModal();
                     }}
-                    className="px-5 py-2 bg-brand-400 text-charcoal-900 font-bold text-xs rounded-xl border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]"
+                    className="px-5 py-2 bg-brand-400 text-charcoal-900 font-bold text-xs rounded-xl border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B]"
                   >
                     Đăng ký học thử miễn phí (0đ)
                   </button>

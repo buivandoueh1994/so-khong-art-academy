@@ -29,7 +29,7 @@ const CountdownClock = memo(() => {
 
 export const AnnouncementBar = ({ onOpenTrialModal }) => {
   return (
-    <div className="bg-charcoal-900 text-amber-100 text-xs py-2 px-3 sm:px-4 border-b border-amber-500/20 sticky top-0 z-50 transform-gpu">
+    <div className="bg-zinc-900 text-amber-100 text-xs py-2 px-3 sm:px-4 border-b border-amber-500/20 sticky top-0 z-50 transform-gpu">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         
         {/* Left: Promotion notice from Facebook */}
@@ -55,7 +55,7 @@ export const AnnouncementBar = ({ onOpenTrialModal }) => {
           </a>
 
           {/* Countdown Clock (Isolated render) */}
-          <div className="hidden sm:flex items-center gap-1.5 text-stone-300 font-mono bg-charcoal-800/90 px-2.5 py-0.5 rounded-md border border-stone-700">
+          <div className="hidden sm:flex items-center gap-1.5 text-stone-300 font-mono bg-zinc-800/90 px-2.5 py-0.5 rounded-md border border-stone-700">
             <Clock className="w-3 h-3 text-brand-400" />
             <span className="text-[11px]">Còn:</span>
             <CountdownClock />

@@ -56,7 +56,7 @@ export const WhyChooseUsSection = ({ onOpenTrialModal, onNavigateKids, onNavigat
             <div className="relative z-10">
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-amber-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-amber-400/90 text-charcoal-900 flex items-center justify-center font-black text-xl shadow-sm border border-charcoal-900">
+                  <div className="w-11 h-11 rounded-2xl bg-amber-400/90 text-charcoal-900 flex items-center justify-center font-black text-xl shadow-sm border border-zinc-900">
                     🎨
                   </div>
                   <div>
@@ -247,7 +247,7 @@ export const WhyChooseUsSection = ({ onOpenTrialModal, onNavigateKids, onNavigat
 
           <button
             onClick={() => onOpenTrialModal && onOpenTrialModal()}
-            className="w-full sm:w-auto px-5 py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-xl border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B] hover:shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex-shrink-0 text-center"
+            className="w-full sm:w-auto px-5 py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-xl border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B] hover:shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex-shrink-0 text-center"
           >
             Đăng ký học thử 0đ ngay
           </button>

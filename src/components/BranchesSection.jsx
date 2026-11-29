@@ -42,7 +42,7 @@ export const BranchesSection = ({ onSelectBranchForTrial }) => {
               onClick={() => setCityFilter('hanoi')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
                 cityFilter === 'hanoi'
-                  ? 'bg-brand-400 text-charcoal-900 border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]'
+                  ? 'bg-brand-400 text-charcoal-900 border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B]'
                   : 'bg-white text-charcoal-700 hover:bg-amber-50 border border-amber-200'
               }`}
             >
@@ -52,7 +52,7 @@ export const BranchesSection = ({ onSelectBranchForTrial }) => {
               onClick={() => setCityFilter('haiphong')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
                 cityFilter === 'haiphong'
-                  ? 'bg-brand-400 text-charcoal-900 border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]'
+                  ? 'bg-brand-400 text-charcoal-900 border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B]'
                   : 'bg-white text-charcoal-700 hover:bg-amber-50 border border-amber-200'
               }`}
             >
@@ -66,7 +66,7 @@ export const BranchesSection = ({ onSelectBranchForTrial }) => {
           {filteredBranches.map((branch) => (
             <div
               key={branch.id}
-              className="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200/90 hover:border-charcoal-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col justify-between"
+              className="bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200/90 hover:border-zinc-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -111,7 +111,7 @@ export const BranchesSection = ({ onSelectBranchForTrial }) => {
               <div className="pt-3 border-t border-amber-100 flex items-center gap-2">
                 <button
                   onClick={() => onSelectBranchForTrial && onSelectBranchForTrial(branch.id)}
-                  className="flex-1 py-2.5 px-3 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs rounded-xl border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5 transition-all text-center"
+                  className="flex-1 py-2.5 px-3 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs rounded-xl border-2 border-zinc-900 shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5 transition-all text-center"
                 >
                   Đăng ký học thử tại đây
                 </button>
@@ -128,7 +128,7 @@ export const BranchesSection = ({ onSelectBranchForTrial }) => {
           ))}
 
           {/* Online Class Card */}
-          <div className="bg-stone-900 text-stone-100 rounded-3xl p-5 sm:p-6 border-2 border-charcoal-900 shadow-[4px_4px_0px_#FACC15] flex flex-col justify-between">
+          <div className="bg-stone-900 text-stone-100 rounded-3xl p-5 sm:p-6 border-2 border-zinc-900 shadow-[4px_4px_0px_#FACC15] flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="inline-flex items-center gap-1.5 bg-brand-400 text-charcoal-900 text-xs font-black px-2.5 py-1 rounded-full">
