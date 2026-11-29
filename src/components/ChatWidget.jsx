@@ -220,7 +220,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
         )}
 
         {!isOpen && showTeaser && (
-          <div className="bg-white rounded-2xl p-2.5 pr-7 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] max-w-[240px] text-xs relative mb-1 animate-fadeIn">
+          <div className="hidden sm:block bg-white rounded-2xl p-2.5 pr-7 border-2 border-zinc-900 shadow-[3px_3px_0px_#18181B] max-w-[240px] text-xs relative mb-1 animate-fadeIn">
             <button
               onClick={() => setShowTeaser(false)}
               className="absolute top-1.5 right-1.5 text-stone-400 hover:text-charcoal-900 p-0.5"
