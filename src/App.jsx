@@ -7,13 +7,14 @@ import { AdultsPage } from './pages/AdultsPage';
 import { Footer } from './components/Footer';
 import { TrialModal } from './components/TrialModal';
 import { ChatWidget } from './components/ChatWidget';
+import { DEFAULT_BRANCH_ID } from './data/studioData';
 
 export function App() {
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'kids' | 'adults'
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAudience, setSelectedAudience] = useState('kids');
+  const [selectedBranch, setSelectedBranch] = useState(DEFAULT_BRANCH_ID);
 
-  // Sync with URL hash for browser history & direct bookmarking (#/kids, #/adults, #/home)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash;
@@ -43,14 +44,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenTrialModal = (audience = 'kids') => {
-    setSelectedAudience(audience);
+  const handleOpenTrialModal = (audience = 'kids', branchId = null) => {
+    if (audience) setSelectedAudience(audience);
+    if (branchId) setSelectedBranch(branchId);
     setIsModalOpen(true);
   };
 
   const handleSelectAudienceFromHero = (audience) => {
     setSelectedAudience(audience);
-    // Smooth scroll to form on home page
     const formElement = document.getElementById('dang-ky');
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -59,12 +60,15 @@ export function App() {
     }
   };
 
+  const handleSelectBranchForTrial = (branchId) => {
+    setSelectedBranch(branchId);
+    setIsModalOpen(true);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-charcoal-900 font-sans selection:bg-brand-300">
-      {/* 1. Urgency Countdown Announcement Bar */}
       <AnnouncementBar onOpenTrialModal={() => handleOpenTrialModal(selectedAudience)} />
 
-      {/* 2. Sticky Navigation Bar */}
       <Navbar
         currentView={currentView}
         onNavigate={handleNavigate}
@@ -74,8 +78,11 @@ export function App() {
       <main className="flex-1">
         {currentView === 'home' && (
           <HomePage
+            selectedAudience={selectedAudience}
+            selectedBranch={selectedBranch}
             onOpenTrialModal={() => handleOpenTrialModal(selectedAudience)}
             onSelectAudience={handleSelectAudienceFromHero}
+            onSelectBranchForTrial={handleSelectBranchForTrial}
             onNavigateKids={() => handleNavigate('kids')}
             onNavigateAdults={() => handleNavigate('adults')}
           />
@@ -96,17 +103,15 @@ export function App() {
         )}
       </main>
 
-      {/* Footer with Branches & Contact */}
       <Footer onOpenTrialModal={() => handleOpenTrialModal(selectedAudience)} />
 
-      {/* 11. Unified Right Floating Cluster (Chatbot AI, Zalo, Học Thử 0đ) */}
       <ChatWidget onOpenTrialModal={() => handleOpenTrialModal(selectedAudience)} />
 
-      {/* Instant Registration Modal */}
       <TrialModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         defaultAudience={selectedAudience}
+        defaultBranch={selectedBranch}
       />
     </div>
   );

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, memo } from 'react';
 import { Sparkles, Clock, ArrowRight, Phone } from 'lucide-react';
+import { STUDIO_BRAND } from '../data/studioData';
 
 // Sub-component riêng biệt cho Countdown: Chỉ re-render cụm số, không re-render toàn bộ thanh thông báo
 const CountdownClock = memo(() => {
@@ -31,26 +32,26 @@ export const AnnouncementBar = ({ onOpenTrialModal }) => {
     <div className="bg-charcoal-900 text-amber-100 text-xs py-2 px-3 sm:px-4 border-b border-amber-500/20 sticky top-0 z-50 transform-gpu">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         
-        {/* Left: Promotion notice */}
+        {/* Left: Promotion notice from Facebook */}
         <div className="flex items-center gap-2 overflow-hidden">
           <span className="inline-flex items-center gap-1 bg-brand-400 text-charcoal-900 font-extrabold px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-wider flex-shrink-0 shadow-sm">
-            <Sparkles className="w-3 h-3" /> Ưu Đãi Tháng
+            <Sparkles className="w-3 h-3" /> Ưu Đãi {STUDIO_BRAND.promoDiscount}
           </span>
           <p className="font-medium text-stone-200 text-xs truncate">
-            Tặng 100% học phí buổi trải nghiệm + Bộ cọ vẽ cơ bản cho 15 bạn đầu tiên!
+            {STUDIO_BRAND.promoShort}
           </p>
         </div>
 
         {/* Right: Hotline + Countdown + Quick Trigger */}
         <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 text-xs">
           
-          {/* Hotline */}
+          {/* Verified Primary Hotline */}
           <a
-            href="tel:0988123456"
+            href={`tel:${STUDIO_BRAND.hotlineTel}`}
             className="hidden lg:flex items-center gap-1.5 text-stone-300 hover:text-amber-300 font-semibold transition-colors"
           >
             <Phone className="w-3.5 h-3.5 text-amber-400" />
-            <span>Hotline: <strong className="text-white">0988.123.456</strong></span>
+            <span>Hotline: <strong className="text-white">{STUDIO_BRAND.hotlineDisplay}</strong></span>
           </a>
 
           {/* Countdown Clock (Isolated render) */}
@@ -64,7 +65,7 @@ export const AnnouncementBar = ({ onOpenTrialModal }) => {
             onClick={onOpenTrialModal}
             className="inline-flex items-center gap-1 font-bold text-charcoal-900 bg-brand-400 hover:bg-brand-300 px-3 py-1 rounded-full transition-colors text-[11px] sm:text-xs shadow-sm hover:scale-105 whitespace-nowrap"
           >
-            <span>Giữ chỗ ngay</span>
+            <span>Học thử 0đ</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>

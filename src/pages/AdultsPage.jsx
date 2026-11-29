@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { BrushDoodle, SparkleDoodle, UnderlineDoodle } from '../components/Doodles';
-import { 
-  Sparkles, CheckCircle2, Clock, Calendar, Users, Coffee, 
-  Heart, ArrowRight, ShieldCheck, Palette, Frame, Star, Phone
+import { BrushDoodle } from '../components/Doodles';
+import {
+  CheckCircle2, Clock, Calendar, Laptop,
+  ArrowRight, Palette, Frame, Star, Phone
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sendLeadToTelegram } from '../services/telegramService';
 import { sendLeadToGoogleSheet, formatBranchName } from '../services/googleSheetService';
+import { STUDIO_BRAND, STUDIO_BRANCHES, DEFAULT_BRANCH_ID } from '../data/studioData';
 
 export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
   const [selectedMedium, setSelectedMedium] = useState('acrylic');
@@ -14,8 +15,8 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
     fullName: '',
     phone: '',
     medium: 'acrylic',
-    branch: 'hn-badinh',
-    preferredTime: 'evening'
+    branch: DEFAULT_BRANCH_ID,
+    preferredTime: 'evening',
   });
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -23,59 +24,59 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
   const mediums = [
     {
       id: 'acrylic',
-      name: 'Acrylic Hiện Đại Trên Canvas',
-      tag: 'Phù Hợp Nhất Cho Người Mới Bắt Đầu',
-      description: 'Chất liệu dễ tiếp cận nhất: nhanh khô, màu sắc tươi sáng, dễ sửa đổi nét vẽ và có độ bền vĩnh cửu theo năm tháng.',
+      name: 'Acrylic Trên Toan Canvas',
+      tag: 'Phù Hợp Nhất Cho Người Mới Từ Số 0',
+      description: 'Chất liệu hiện đại dễ làm chủ nhất: màu sắc rực rỡ, nhanh khô, độ che phủ tốt và hoàn thiện tranh treo trang trí nhà ngay sau khóa.',
       highlights: [
-        'Kỹ thuật pha màu và làm quen với các loại cọ bản, cọ quạt, cọ nét',
-        'Tạo texture khối nổi bằng bay vẽ (Palette knife) ấn tượng',
-        'Tự tay hoàn thiện tranh phong cảnh, trừu tượng hoặc hoa cỏ',
-        'Tranh vẽ xong có thể mang về treo trang trí ngay trong ngày'
+        'Học pha màu cơ bản đến hòa sắc nâng cao, chuyển sắc sáng – tối',
+        'Làm chủ các loại cọ bản, cọ nét và kỹ thuật chồng lớp tạo chiều sâu',
+        'Sáng tác tranh phong cảnh, hoa cỏ, tĩnh vật hoặc động vật yêu thích',
+        'Học phí đã bao gồm toàn bộ toan canvas, màu vẽ và dụng cụ tại lớp',
       ],
-      idealFor: 'Người chưa từng cầm cọ muốn vẽ được tranh đẹp treo tường ngay buổi đầu.'
+      idealFor: 'Người mới bắt đầu chưa từng cầm cọ muốn hoàn thiện tranh đẹp treo tường.',
     },
     {
       id: 'watercolor',
       name: 'Màu Nước Trong Trẻo (Watercolor)',
-      tag: 'Nhẹ Nhàng & Thơ Mộng',
-      description: 'Nghệ thuật của sự biến hóa giữa nước và hạt màu. Mang lại cảm giác thanh thản, tĩnh lặng và chữa lành tâm hồn sâu sắc.',
+      tag: 'Nhẹ Nhàng & Thư Giãn',
+      description: 'Nghệ thuật tinh tế của nước và sắc màu. Mang lại cảm giác tĩnh tại, nhẹ nhàng sau giờ làm việc và học tập căng thẳng.',
       highlights: [
-        'Kỹ thuật ướt trên ướt (Wet-on-wet) và ướt trên khô (Wet-on-dry)',
-        'Kiểm soát độ ẩm giấy mỹ thuật cotton 300gsm',
-        'Vẽ hoa lá, tĩnh vật, bầu trời hoàng hôn và bưu thiếp mini',
-        'Rèn luyện sự buông bỏ, chấp nhận nét loang tự nhiên đầy ngẫu hứng'
+        'Làm chủ kỹ thuật loang màu (Wet-on-wet), chồng lớp & kiểm soát lượng nước',
+        'Luyện cọ chi tiết theo chủ đề hoa lá, đồ ăn, phong cảnh & bưu thiếp',
+        'Giấy vẽ mỹ thuật và bộ màu nước chất lượng cao được chuẩn bị sẵn',
+        'Giáo viên kèm sát từng bước theo tốc độ riêng của học viên',
       ],
-      idealFor: 'Những ai yêu thích sự tinh tế, dịu dàng và muốn vẽ tranh ký họa nhỏ gọn.'
-    },
-    {
-      id: 'oil',
-      name: 'Sơn Dầu Cổ Điển (Oil Painting)',
-      tag: 'Đẳng Cấp & Chiều Sâu Hội Họa',
-      description: 'Chất liệu kinh điển của các bảo tàng thế giới với độ hòa sắc mượt mà, chiều sâu vô tận và độ bóng sang trọng.',
-      highlights: [
-        'Kỹ thuật lót nền, phân mảng sáng tối và chồng lớp màu (Layering)',
-        'Pha trộn dầu lanh và dung môi an toàn không mùi độc hại',
-        'Sáng tác tranh tĩnh vật cổ điển, chân dung hoặc phong cảnh chiều sâu',
-        'Được xưởng hỗ trợ phủ dầu bóng bảo quản tranh trọn đời'
-      ],
-      idealFor: 'Học viên muốn tìm hiểu chiều sâu hội họa hàn lâm và trải nghiệm vẽ chuyên nghiệp.'
+      idealFor: 'Những ai yêu thích sự nhẹ nhàng, tinh tế và muốn thư giãn cuối ngày.',
     },
     {
       id: 'sketching',
-      name: 'Ký Họa Phố Cổ & Phác Thảo',
-      tag: 'Tự Do & Phong Cách',
-      description: 'Làm chủ cây bút sắt, bút kim và chì than để ghi lại những khoảnh khắc đời thường, góc phố thân quen hay quán cà phê kỷ niệm.',
+      name: 'Vẽ Chì, Phác Thảo & Thời Trang',
+      tag: 'Nền Tảng Vững Chắc & Sáng Tạo',
+      description: 'Rèn luyện tư duy hình khối, ánh sáng sáng – tối bằng bút chì hoặc phác thảo nhân vật, dáng người và thiết kế thời trang.',
       highlights: [
-        'Quy luật phối cảnh mắt chim bay (Perspective) và tỷ lệ giải phẫu cơ bản',
-        'Kỹ thuật đan nét (Cross-hatching) tạo bóng và độ sâu không gian',
-        'Nhấn màu nước nhanh (Urban Sketching) sống động trong 30 phút',
-        'Tự tin mang theo sổ vẽ đi du lịch, cafe ghi chép đời sống'
+        'Luyện nét chì, đánh bóng sắc độ, dựng hình tĩnh vật & tỷ lệ khuôn mặt',
+        'Cấu trúc dáng người, phác thảo nhân vật & thiết kế trang phục sáng tạo',
+        'Luật viễn cận phối cảnh không gian và ký họa đời sống',
+        'Xây dựng nền tảng mỹ thuật bài bản từ con số 0',
       ],
-      idealFor: 'Người đam mê du lịch, kiến trúc hoặc muốn sở hữu cuốn sổ ký họa cá nhân.'
-    }
+      idealFor: 'Sinh viên, người yêu thời trang, truyện tranh hoặc muốn xây nền tảng hình họa chuẩn.',
+    },
+    {
+      id: 'digital',
+      name: 'Digital Painting & Lớp Online',
+      tag: 'Hiện Đại & Linh Hoạt Mọi Nơi',
+      description: 'Ứng dụng tư duy hội họa lên bảng vẽ điện tử / iPad hoặc theo học trực tuyến 1:1 cùng giáo viên Số Không ở bất kỳ tỉnh thành nào.',
+      highlights: [
+        'Áp dụng quy trình phác thảo, lên mảng màu, ánh sáng trên phần mềm vẽ số',
+        'Sáng tạo minh họa nhân vật, phong cảnh và truyện tranh kỹ thuật số',
+        'Lớp Online tương tác trực tiếp cùng giáo viên cho học viên ở xa HN & HP',
+        'Nhận xét chỉnh sửa bài chi tiết sau mỗi buổi học',
+      ],
+      idealFor: 'Bạn trẻ yêu thích vẽ kỹ thuật số, minh họa hoặc học viên ngoài Hà Nội & Hải Phòng.',
+    },
   ];
 
-  const currentMedium = mediums.find(m => m.id === selectedMedium);
+  const currentMedium = mediums.find((m) => m.id === selectedMedium);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -83,7 +84,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
     if (!formData.fullName.trim()) newErrors.fullName = 'Vui lòng nhập họ và tên';
     if (!formData.phone.trim()) newErrors.phone = 'Vui lòng nhập số điện thoại / Zalo';
     else if (!/^(0|84)(3|5|7|8|9)[0-9]{8}$/.test(formData.phone.replace(/[\s.-]/g, ''))) {
-      newErrors.phone = 'Số điện thoại không hợp lệ';
+      newErrors.phone = 'Số điện thoại không hợp lệ (VD: 0345 717 689)';
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -91,27 +92,23 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
       return;
     }
 
-    // Bắn lead về Telegram và Google Sheet Webhook
-    const mediumMap = {
-      acrylic: 'Khóa Màu Acrylic Hiện Đại',
-      watercolor: 'Khóa Màu Nước Watercolor Thư Giãn',
-      oil: 'Khóa Sơn Dầu Cổ Điển',
-      sketching: 'Khóa Ký Họa Bút Sắt Phố Cổ'
-    };
-
+    const mediumObj = mediums.find((m) => m.id === formData.medium);
     const timeScheduleMap = {
-      evening: 'Ca tối trong tuần (18h30 - 21h00)',
-      weekend: 'Cuối tuần Thứ 7 & CN'
+      evening: 'Ca tối trong tuần (19:00 – 21:00, T3–T6)',
+      'afternoon-1': 'Ca chiều 1 (14:30 – 16:30, T3–CN)',
+      'afternoon-2': 'Ca chiều 2 (17:00 – 19:00, T3–CN)',
+      'weekend-morning': 'Sáng cuối tuần (09:00 – 11:00, T7–CN)',
+      online: 'Lớp Online linh hoạt',
     };
 
     const leadPayload = {
       name: formData.fullName,
       phone: formData.phone,
       course: formData.medium,
-      need: `Mỹ Thuật Người Lớn - ${mediumMap[formData.medium] || formData.medium}`,
+      need: `Mỹ Thuật Người Lớn & Online - ${mediumObj ? mediumObj.name : formData.medium}`,
       branch: formData.branch,
       preferredTime: timeScheduleMap[formData.preferredTime] || formData.preferredTime,
-      source: 'Trang Mỹ Thuật Người Lớn (Dedicated Page)'
+      source: 'Trang Mỹ Thuật Người Lớn & Online (Dedicated Page)',
     };
 
     sendLeadToTelegram(leadPayload);
@@ -129,7 +126,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
       {/* Breadcrumb Header */}
       <div className="bg-stone-100/80 border-b border-stone-200 py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-xs text-charcoal-600">
-          <button 
+          <button
             onClick={onNavigateHome}
             className="hover:text-charcoal-900 hover:underline font-medium"
           >
@@ -137,55 +134,52 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
           </button>
           <span>/</span>
           <span className="font-bold text-charcoal-900 bg-stone-200/80 px-2 py-0.5 rounded">
-            Mỹ Thuật Người Lớn (16+ Tuổi)
+            Mỹ Thuật Người Lớn (16+) &amp; Lớp Online
           </span>
         </div>
       </div>
 
-      {/* Hero Section Chuyên Biệt Người Lớn */}
+      {/* Hero Section */}
       <section className="relative py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-stone-100/60 via-amber-50/20 to-[#FFFDF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            {/* Left Copy */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 bg-stone-900 text-amber-300 text-xs font-black px-3.5 py-1 rounded-full uppercase tracking-wider mb-4 shadow-sm">
                 <BrushDoodle className="w-4 h-4" />
-                Không Gian Sáng Tạo & Chữa Lành Sau Giờ Làm
+                Trung Tâm Mỹ Thuật Cho Mọi Lứa Tuổi • Trực Tiếp &amp; Online
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-heading font-black text-charcoal-900 tracking-tight leading-tight mb-4">
-                Hiện Thực Hóa Đam Mê Hội Họa – <br />
+                Vẽ Đẹp Không Cần Năng Khiếu – <br />
                 <span className="text-amber-700 underline decoration-amber-400 decoration-wavy">
                   Bắt Đầu Từ Con Số 0
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-6">
-                Bạn chưa từng cầm cọ? Nghĩ rằng mình không có hoa tay? Tại Số Không, hơn <strong>92% học viên người lớn</strong> ban đầu đều nghĩ như vậy. Với phương pháp chia nhỏ bước vẽ logic, không gian trà hoa êm dịu và sự kèm cặp 1:1 tận tâm, bạn sẽ tự tay hoàn thiện bức tranh đầu tay ngay sau buổi trải nghiệm!
+                Tại <strong>Mỹ Thuật Số Không</strong>, ai cũng có thể vẽ nên những bức tranh có hồn chỉ cần đúng phương pháp. Giáo viên chuyên ngành Mỹ thuật hướng dẫn từng bước, lịch học ca tối &amp; cuối tuần linh hoạt tại <strong>05 cơ sở Hà Nội – Hải Phòng</strong> hoặc <strong>Lớp Online</strong>.
               </p>
 
-              {/* 4 Trust Points */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-charcoal-800 bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
                   <Clock className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                  <span>Lịch học linh hoạt, học bù vô hạn</span>
+                  <span>Ca tối 19:00–21:00 &amp; Chiều/Cuối tuần</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-charcoal-800 bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
                   <Palette className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                  <span>Trang bị 100% họa cụ cao cấp miễn phí</span>
+                  <span>Đã bao gồm toàn bộ dụng cụ &amp; màu vẽ</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-charcoal-800 bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
-                  <Coffee className="w-4 h-4 text-amber-700 flex-shrink-0" />
-                  <span>Trà thảo mộc & nhạc nhẹ thư giãn</span>
+                  <Laptop className="w-4 h-4 text-amber-700 flex-shrink-0" />
+                  <span>Có Lớp Online tương tác trực tiếp</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-charcoal-800 bg-white p-2.5 rounded-xl border border-stone-200 shadow-sm">
                   <Frame className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>Tự tay mang tranh hoàn chỉnh về treo</span>
+                  <span>Lộ trình riêng – 100% tự tay hoàn thiện</span>
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => {
@@ -194,35 +188,34 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   }}
                   className="px-6 py-4 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-heading font-black text-sm sm:text-base rounded-2xl border-2 border-charcoal-900 shadow-[4px_4px_0px_#FACC15] hover:shadow-[5px_5px_0px_#FACC15] hover:-translate-y-0.5 transition-all flex items-center gap-2"
                 >
-                  <span>Đăng ký buổi trải nghiệm ngay (0đ)</span>
+                  <span>Đăng ký học thử miễn phí (0đ)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <a
-                  href="tel:0988123456"
+                  href={`tel:${STUDIO_BRAND.hotlineTel}`}
                   className="px-5 py-4 bg-white hover:bg-stone-100 text-charcoal-800 font-bold text-sm rounded-2xl border-2 border-stone-300 flex items-center gap-2 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-amber-600" />
-                  <span>Hotline: 0988.123.456</span>
+                  <span>Hotline: {STUDIO_BRAND.hotlineDisplay}</span>
                 </a>
               </div>
             </div>
 
-            {/* Right Hero Image Card */}
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] bg-stone-100">
                 <img
                   src="/assets/hero_adults.jpg"
-                  alt="Không gian mỹ thuật người lớn tại Số Không"
+                  alt="Không gian Mỹ Thuật Số Không cho người lớn"
                   className="w-full h-80 sm:h-96 object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 bg-stone-900/90 backdrop-blur-sm p-3.5 rounded-2xl border border-stone-700 shadow-md flex items-center justify-between text-white">
                   <div>
-                    <p className="text-xs font-black text-amber-300">Không gian xưởng vẽ mở</p>
-                    <p className="text-[11px] text-stone-300">Nhạc nhẹ, trà hoa & trút bỏ deadline</p>
+                    <p className="text-xs font-black text-amber-300">Mỹ Thuật Số Không (16+)</p>
+                    <p className="text-[11px] text-stone-300">Học thử miễn phí • Ưu đãi đến {STUDIO_BRAND.promoDiscount}</p>
                   </div>
                   <span className="bg-amber-400 text-charcoal-900 text-[10px] font-bold px-2 py-1 rounded-md">
-                    Miễn phí họa cụ
+                    Bao trọn họa cụ
                   </span>
                 </div>
               </div>
@@ -232,24 +225,23 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
         </div>
       </section>
 
-      {/* 4 Chất Liệu Nghệ Thuật Phổ Biến */}
+      {/* 4 Nhóm Chất Liệu & Bộ Môn */}
       <section className="py-16 bg-white border-y border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-charcoal-800 bg-stone-100 px-3 py-1 rounded-full border border-stone-300">
-              Đa Dạng Chất Liệu & Phong Cách
+              Đa Dạng Chất Liệu &amp; Hình Thức Học
             </span>
             <h2 className="text-2xl sm:text-4xl font-heading font-black text-charcoal-900 mt-2">
               Lựa chọn chất liệu bạn yêu thích
             </h2>
             <p className="text-sm text-charcoal-600 mt-2">
-              Bạn có thể bắt đầu với bất kỳ chất liệu nào hoặc kết hợp nhiều thể loại trong suốt khóa học.
+              Bắt đầu từ bất kỳ chất liệu nào hoặc kết hợp nhiều thể loại theo lộ trình cá nhân hóa 1:1.
             </p>
 
-            {/* Medium Tabs */}
             <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-              {mediums.map(m => (
+              {mediums.map((m) => (
                 <button
                   key={m.id}
                   onClick={() => setSelectedMedium(m.id)}
@@ -265,12 +257,11 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             </div>
           </div>
 
-          {/* Medium Detail Card */}
           {currentMedium && (
             <div className="bg-[#FFFDF9] rounded-3xl border-2 border-charcoal-900 shadow-[6px_6px_0px_#18181B] p-6 sm:p-10 max-w-4xl mx-auto animate-fadeIn">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-stone-200">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-charcoal-900">
                       {currentMedium.tag}
                     </span>
@@ -278,16 +269,15 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                       {currentMedium.name}
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-charcoal-600 mt-1">
+                  <p className="text-xs sm:text-sm text-charcoal-600 mt-1.5">
                     {currentMedium.description}
                   </p>
                 </div>
               </div>
 
-              {/* Highlights */}
               <div className="mb-6">
                 <h4 className="font-heading font-bold text-sm text-charcoal-900 uppercase tracking-wider mb-3">
-                  Nội dung trải nghiệm trong khóa:
+                  Nội dung trọng tâm trong khóa:
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {currentMedium.highlights.map((item, idx) => (
@@ -299,7 +289,6 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                 </div>
               </div>
 
-              {/* Ideal for box */}
               <div className="bg-amber-100/70 p-4 rounded-2xl border border-amber-300 text-xs sm:text-sm text-amber-950 mb-6">
                 <strong>💡 Phù hợp nhất cho: </strong>
                 <span>{currentMedium.idealFor}</span>
@@ -308,12 +297,12 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-stone-200">
                 <div className="text-xs text-charcoal-600 flex items-center gap-2">
                   <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                  <span>Tự tay hoàn thành 1 tác phẩm hoàn chỉnh kích thước 40x50cm sau khóa</span>
+                  <span>{STUDIO_BRAND.promise} • Bao trọn dụng cụ &amp; vật liệu học tập</span>
                 </div>
 
                 <button
                   onClick={() => {
-                    setFormData(prev => ({ ...prev, medium: currentMedium.id }));
+                    setFormData((prev) => ({ ...prev, medium: currentMedium.id }));
                     const el = document.getElementById('form-dang-ky-nguoi-lon');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
@@ -337,7 +326,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
               Lịch học linh hoạt cho người bận rộn
             </h2>
             <p className="text-xs sm:text-sm text-charcoal-600 mt-1">
-              Bạn tự xếp lịch theo tuần. Bận công tác hoặc tăng ca có thể bảo lưu hoặc học bù vào bất kỳ ca nào khác.
+              Chủ động chọn ca chiều, ca tối hoặc cuối tuần từ Thứ 3 đến Chủ Nhật — hỗ trợ xếp học bù khi bận công tác.
             </p>
           </div>
 
@@ -345,14 +334,14 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             <div className="bg-white rounded-3xl p-6 border-2 border-stone-200 shadow-sm">
               <h3 className="font-heading font-black text-base text-charcoal-900 mb-3 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-amber-600" />
-                Ca Tối Trong Tuần (Thứ 3 đến Thứ 6)
+                Ca Tối Trong Tuần (Thứ 3 – Thứ 6)
               </h3>
               <ul className="space-y-2.5 text-xs text-charcoal-700">
                 <li className="flex justify-between p-2.5 bg-stone-50 rounded-xl">
-                  <strong>Ca tối:</strong> <span>18:30 – 21:00 (Rất được dân văn phòng ưa thích)</span>
+                  <strong>Ca tối:</strong> <span>19:00 – 21:00 (Phù hợp người đi làm &amp; SV)</span>
                 </li>
                 <li className="p-3 bg-amber-50 rounded-xl text-amber-900 text-[11px] leading-relaxed">
-                  ☕ <em>Đến xưởng sau giờ làm, thưởng thức một tách trà hoa thơm và bắt đầu vẽ trong không gian nhạc nhẹ êm ái.</em>
+                  🎨 <em>Hoặc đăng ký học Online tương tác trực tiếp ngay tại nhà nếu bạn ở ngoài Hà Nội &amp; Hải Phòng.</em>
                 </li>
               </ul>
             </div>
@@ -360,17 +349,17 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             <div className="bg-white rounded-3xl p-6 border-2 border-stone-200 shadow-sm">
               <h3 className="font-heading font-black text-base text-charcoal-900 mb-3 flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-amber-600" />
-                Ca Cuối Tuần (Thứ 7 & Chủ Nhật)
+                Ca Chiều (T3–CN) &amp; Sáng Cuối Tuần
               </h3>
               <ul className="space-y-2.5 text-xs text-charcoal-700">
                 <li className="flex justify-between p-2.5 bg-stone-50 rounded-xl">
-                  <strong>Ca sáng:</strong> <span>09:00 – 11:30</span>
+                  <strong>Ca sáng (T7 &amp; CN):</strong> <span>09:00 – 11:00</span>
                 </li>
                 <li className="flex justify-between p-2.5 bg-stone-50 rounded-xl">
-                  <strong>Ca chiều:</strong> <span>14:30 – 17:00</span>
+                  <strong>Ca chiều 1 (T3 – CN):</strong> <span>14:30 – 16:30</span>
                 </li>
                 <li className="flex justify-between p-2.5 bg-stone-50 rounded-xl">
-                  <strong>Ca tối:</strong> <span>18:30 – 21:00</span>
+                  <strong>Ca chiều 2 (T3 – CN):</strong> <span>17:00 – 19:00</span>
                 </li>
               </ul>
             </div>
@@ -385,13 +374,13 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
             
             <div className="text-center mb-8">
               <span className="inline-block bg-charcoal-900 text-amber-300 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-2">
-                Tài Trợ 100% Buổi Trải Nghiệm Đầu Tiên
+                Học Thử Miễn Phí (0đ) • Ưu Đãi Đến {STUDIO_BRAND.promoDiscount}
               </span>
               <h3 className="text-2xl sm:text-3xl font-heading font-black text-charcoal-900">
-                Đăng ký trải nghiệm vẽ tranh người lớn
+                Đăng ký trải nghiệm vẽ tranh Người lớn &amp; Online
               </h3>
               <p className="text-xs sm:text-sm text-charcoal-600 mt-1">
-                90 phút thư giãn vẽ tranh thực tế, nhận tư vấn phong cách vẽ 1:1 và mang về bức tranh kỷ niệm!
+                {STUDIO_BRAND.promise} Nhận đánh giá &amp; tư vấn lộ trình cá nhân hóa 1:1.
               </p>
             </div>
 
@@ -404,7 +393,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   Đã Nhận Đăng Ký Của Bạn!
                 </h4>
                 <p className="text-xs sm:text-sm text-charcoal-700 max-w-md mx-auto mb-6">
-                  Cảm ơn bạn <strong>{formData.fullName}</strong>! Tư vấn viên tại cơ sở <strong>{formatBranchName(formData.branch)}</strong> sẽ liên hệ lại với bạn sớm nhất (trong vòng 15 phút) qua điện thoại/Zalo <strong>{formData.phone}</strong> để gửi lịch hẹn và vị trí xưởng vẽ cho bạn.
+                  Cảm ơn <strong>{formData.fullName}</strong>! Tư vấn viên tại <strong>{formatBranchName(formData.branch)}</strong> sẽ liên hệ lại sớm nhất qua điện thoại/Zalo <strong>{formData.phone}</strong> để sắp xếp lịch học thử cho bạn.
                 </p>
                 <button
                   onClick={() => setIsSubmitted(false)}
@@ -422,7 +411,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   <input
                     type="text"
                     value={formData.fullName}
-                    onChange={e => setFormData({ ...formData, fullName: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="VD: Nguyễn Thảo My"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
                       errors.fullName ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
@@ -438,8 +427,8 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                   <input
                     type="tel"
                     value={formData.phone}
-                    onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="VD: 0988 123 456"
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="VD: 0345 717 689"
                     className={`w-full px-4 py-3 rounded-xl border-2 text-xs sm:text-sm outline-none ${
                       errors.phone ? 'border-red-500 bg-red-50' : 'border-stone-300 focus:border-charcoal-900'
                     }`}
@@ -449,10 +438,10 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
 
                 <div>
                   <label className="block text-xs font-bold text-charcoal-800 mb-1.5">
-                    Chất liệu bạn muốn thử nhất:
+                    Chất liệu / Hình thức bạn muốn thử:
                   </label>
                   <div className="grid grid-cols-2 gap-2">
-                    {mediums.map(m => (
+                    {mediums.map((m) => (
                       <button
                         key={m.id}
                         type="button"
@@ -472,18 +461,18 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-charcoal-800 mb-1">
-                      Cơ sở xưởng vẽ thuận tiện:
+                      Cơ sở thuận tiện:
                     </label>
                     <select
                       value={formData.branch}
-                      onChange={e => setFormData({ ...formData, branch: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
                       className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
                     >
-                      <option value="hn-badinh">CS1: Ba Đình - Hà Nội</option>
-                      <option value="hn-caugiay">CS2: Cầu Giấy - Hà Nội</option>
-                      <option value="hn-tayho">CS3: Tây Hồ - Hà Nội</option>
-                      <option value="hp-lechan">CS4: Lê Chân - Hải Phòng</option>
-                      <option value="hp-ngoquyen">CS5: Ngô Quyền - Hải Phòng</option>
+                      {STUDIO_BRANCHES.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.optionLabel}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -493,12 +482,14 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     </label>
                     <select
                       value={formData.preferredTime}
-                      onChange={e => setFormData({ ...formData, preferredTime: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                       className="w-full p-2.5 rounded-xl border-2 border-stone-200 text-xs outline-none bg-stone-50 focus:border-charcoal-900"
                     >
-                      <option value="evening">Tối trong tuần (18h30 - 21h00)</option>
-                      <option value="weekend">Cuối tuần (Thứ 7 hoặc CN)</option>
-                      <option value="daytime">Ban ngày trong tuần</option>
+                      <option value="evening">Ca tối 19:00 – 21:00 (T3–T6)</option>
+                      <option value="afternoon-1">Ca chiều 14:30 – 16:30 (T3–CN)</option>
+                      <option value="afternoon-2">Ca chiều 17:00 – 19:00 (T3–CN)</option>
+                      <option value="weekend-morning">Sáng cuối tuần 09:00 – 11:00 (T7–CN)</option>
+                      <option value="online">Lớp Online linh hoạt</option>
                     </select>
                   </div>
                 </div>
@@ -511,7 +502,7 @@ export const AdultsPage = ({ onOpenTrialModal, onNavigateHome }) => {
                     XÁC NHẬN GIỮ CHỖ TRẢI NGHIỆM (0Đ)
                   </button>
                   <p className="text-center text-[11px] text-charcoal-500 mt-2">
-                    🔒 Tài trợ 100% học phí & toàn bộ màu vẽ • Cam kết không phát sinh chi phí
+                    🔒 Học thử miễn phí – Hài lòng mới đăng ký • Không phát sinh phụ phí
                   </p>
                 </div>
               </form>

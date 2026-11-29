@@ -1,18 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  MessageCircle, X, Send, Sparkles, RefreshCw, Phone, 
-  ChevronUp, CheckCircle2, ShieldCheck, ArrowRight
+import {
+  MessageCircle, X, Send, Sparkles, RefreshCw,
+  ChevronUp, ShieldCheck, ArrowRight
 } from 'lucide-react';
 import { generateBotResponse, saveLead, getShortBranchName } from '../services/chatbotService';
 import { formatBranchName } from '../services/googleSheetService';
 import { BrandStamp } from './Doodles';
+import { STUDIO_BRAND, STUDIO_BRANCHES, DEFAULT_BRANCH_ID } from '../data/studioData';
 import confetti from 'canvas-confetti';
 
 const INITIAL_MESSAGES = [
   {
     id: 'msg-init-1',
     sender: 'bot',
-    text: 'Dạ em chào anh/chị! Em là **Cô Mai – Tư vấn viên tại Xưởng Vẽ Số Không** ạ. 🎨\n\nKhông biết mình đang quan tâm lớp vẽ sáng tạo cho **bé yêu (4–15 tuổi)** hay lớp mỹ thuật thư giãn cho **người lớn** để em hỗ trợ tư vấn lộ trình phù hợp nhất ạ?'
+    text: 'Dạ trung tâm **Lớp Vẽ Số Không** xin chào anh/chị ạ! 🎨\n\nHiện trung tâm có **05 cơ sở tại Hà Nội & Hải Phòng** cùng **Lớp Online**, đang có ưu đãi học phí lên đến **25%** và **tặng buổi học thử miễn phí + kiểm tra năng khiếu**.\n\nAnh/chị đang tìm hiểu lớp vẽ cho **bé yêu (4–15 tuổi)** hay cho **người lớn (16+)** để em tư vấn chi tiết nhất ạ?'
   }
 ];
 
@@ -24,20 +25,18 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  
-  // State for in-chat mini lead form
+
   const [leadFormData, setLeadFormData] = useState({
     name: '',
     phone: '',
     audience: 'kids',
-    branch: 'hn-badinh'
+    branch: DEFAULT_BRANCH_ID,
   });
   const [leadFormSubmitted, setLeadFormSubmitted] = useState(false);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Auto-hide teaser after 8s to avoid cluttering screen
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowTeaser(false);
@@ -45,7 +44,6 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Monitor scroll for Scroll-to-Top button (Throttled via requestAnimationFrame)
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -61,10 +59,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Restore history from localStorage
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('sokhong_chat_history');
+      const saved = localStorage.getItem('sokhong_chat_history_v2');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -74,11 +71,10 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     } catch (e) {}
   }, []);
 
-  // Save history on change
   useEffect(() => {
     try {
       if (messages.length > 0) {
-        localStorage.setItem('sokhong_chat_history', JSON.stringify(messages));
+        localStorage.setItem('sokhong_chat_history_v2', JSON.stringify(messages));
       }
     } catch (e) {}
     scrollToBottom();
@@ -101,7 +97,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   const handleReset = () => {
     if (window.confirm('Bắt đầu cuộc trò chuyện mới?')) {
       setMessages(INITIAL_MESSAGES);
-      localStorage.removeItem('sokhong_chat_history');
+      localStorage.removeItem('sokhong_chat_history_v2');
       setLeadFormSubmitted(false);
     }
   };
@@ -117,7 +113,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     const userMsg = {
       id: `msg-${Date.now()}`,
       sender: 'user',
-      text
+      text,
     };
 
     const currentHistory = [...messages, userMsg];
@@ -135,10 +131,10 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
         text: botReply.text,
         showLeadCard: botReply.showLeadCard && !leadFormSubmitted,
         branchOptions: botReply.branchOptions || null,
-        quickReplies: botReply.quickReplies || null
+        quickReplies: botReply.quickReplies || null,
       };
 
-      setMessages(prev => [...prev, botMsg]);
+      setMessages((prev) => [...prev, botMsg]);
 
       if (botReply.leadCaptured) {
         try {
@@ -162,9 +158,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
       name: leadFormData.name || '',
       phone: leadFormData.phone,
       course: leadFormData.audience,
-      need: leadFormData.audience === 'kids' ? 'Lớp Vẽ Trẻ Em (4–15 tuổi)' : 'Mỹ Thuật Người Lớn (16+ tuổi)',
+      need: leadFormData.audience === 'kids' ? 'Lớp Vẽ Trẻ Em (4–15 tuổi)' : 'Mỹ Thuật Người Lớn (16+) & Online',
       branch: leadFormData.branch,
-      source: 'Chatbot - Mini Lead Card'
+      source: 'Chatbot - Mini Lead Card',
     });
 
     setLeadFormSubmitted(true);
@@ -176,18 +172,18 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     const confirmMsg = {
       id: `msg-bot-confirm-${Date.now()}`,
       sender: 'bot',
-      text: `Dạ em cảm ơn ${leadFormData.name ? 'anh/chị **' + leadFormData.name + '**' : 'mình'} rất nhiều ạ! 🎉\n\nEm đã lưu thông tin đăng ký giữ **01 suất học thử miễn phí (0đ)** của mình tại **${formatBranchName(leadFormData.branch)}**.\n\n📞 **Tư vấn viên tại cơ sở ${getShortBranchName(leadFormData.branch)} sẽ liên hệ lại với mình sớm nhất** (trong vòng 15 phút) qua số điện thoại/Zalo **${leadFormData.phone}** để gửi thời khóa biểu và chuẩn bị họa cụ đón tiếp mình chu đáo nhất nhé ạ! 🎨`
+      text: `Dạ em cảm ơn ${leadFormData.name ? 'anh/chị **' + leadFormData.name + '**' : 'mình'} rất nhiều ạ! 🎉\n\nEm đã lưu thông tin giữ **01 suất học thử miễn phí + kiểm tra năng khiếu** tại **${formatBranchName(leadFormData.branch)}**.\n\n📞 **Tư vấn viên tại ${getShortBranchName(leadFormData.branch)} sẽ liên hệ lại sớm nhất** qua số điện thoại/Zalo **${leadFormData.phone}** để sắp xếp ca học và gửi ưu đãi học phí lên đến 25% cho mình ạ! 🎨`,
     };
 
-    setMessages(prev => [...prev, confirmMsg]);
+    setMessages((prev) => [...prev, confirmMsg]);
   };
 
   const quickPrompts = [
     '🎨 Lớp vẽ cho bé (4–15t)',
-    '🖌️ Lớp người lớn chưa biết vẽ',
+    '🖌️ Người lớn & Lớp Online',
     '⚡ Đăng ký học thử 0đ',
-    '📍 5 cơ sở HN & Hải Phòng',
-    '💰 Học phí & Lịch học bù'
+    '📍 5 Cơ sở HN & Hải Phòng',
+    '💰 Học phí & Ưu đãi 25%',
   ];
 
   const renderFormattedText = (raw) => {
@@ -210,10 +206,8 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
 
   return (
     <>
-      {/* ================= CLUSTER NÚT NỔI Ở GÓC PHẢI (RIGHT FLOATING CLUSTER - SPEED DIAL) ================= */}
       <aside aria-label="Hỗ trợ & Đăng ký nhanh" className="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col items-end gap-2 pointer-events-auto">
         
-        {/* 1. Nút cuộn lên đầu trang (Chỉ hiện khi đã cuộn qua 350px) */}
         {showScrollTop && (
           <button
             onClick={scrollToTop}
@@ -225,9 +219,8 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
           </button>
         )}
 
-        {/* 2. Teaser Bubble tinh gọn (Tự tắt sau 8s, nhẹ nhàng không rung giật) */}
         {!isOpen && showTeaser && (
-          <div className="bg-white rounded-2xl p-2.5 pr-7 border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] max-w-[230px] text-xs relative mb-1 animate-fadeIn">
+          <div className="bg-white rounded-2xl p-2.5 pr-7 border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] max-w-[240px] text-xs relative mb-1 animate-fadeIn">
             <button
               onClick={() => setShowTeaser(false)}
               className="absolute top-1.5 right-1.5 text-stone-400 hover:text-charcoal-900 p-0.5"
@@ -236,18 +229,16 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
               <X className="w-3 h-3" />
             </button>
             <div className="flex items-start gap-1.5">
-              <span className="text-sm">👋</span>
+              <span className="text-sm">🎨</span>
               <p className="text-charcoal-800 font-medium text-[11px] leading-tight">
-                Cần tư vấn lớp vẽ <strong>bé</strong> hay <strong>người lớn</strong>? Nhắn Số Không nhé!
+                Ưu đãi học phí <strong>đến 25%</strong> + <strong>Học thử miễn phí</strong>! Nhắn Lớp Vẽ Số Không nhé!
               </p>
             </div>
           </div>
         )}
 
-        {/* 3. Speed Dial Sub-actions (Chỉ bung ra khi bấm toggle để giữ màn hình gọn gàng) */}
         {!isOpen && isSpeedDialOpen && (
           <div className="flex flex-col items-end gap-2 mb-1 animate-fadeIn">
-            {/* Sub 1: Nút Học Thử 0đ */}
             <button
               onClick={() => {
                 setIsSpeedDialOpen(false);
@@ -260,13 +251,23 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
               <span>Học thử 0đ</span>
             </button>
 
-            {/* Sub 2: Nút Chat Zalo */}
             <a
-              href="https://zalo.me/0988123456"
+              href={STUDIO_BRAND.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-[#1877F2] hover:bg-[#1465cc] text-white px-3.5 py-1.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all border border-blue-400 text-xs font-bold"
+              title="Nhắn Messenger Fanpage Lớp vẽ số không"
+            >
+              <MessageCircle className="w-4 h-4 flex-shrink-0" />
+              <span>Messenger FB</span>
+            </a>
+
+            <a
+              href={STUDIO_BRAND.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054cc] text-white px-3.5 py-1.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all border border-blue-400 text-xs font-bold"
-              title="Nhắn tin Zalo 24/7"
+              title="Nhắn tin Zalo 0345 717 689"
             >
               <svg className="w-4 h-4 fill-white flex-shrink-0" viewBox="0 0 48 48">
                 <path d="M24 4C12.95 4 4 12.51 4 23.01c0 5.92 2.83 11.23 7.29 14.77l-1.87 6.94c-.21.78.53 1.46 1.25 1.15l7.73-3.32c1.78.47 3.66.73 5.6.73 11.05 0 20-8.51 20-19.01S35.05 4 24 4zm4.8 24.3h-9.6c-.66 0-1.2-.54-1.2-1.2 0-.66.54-1.2 1.2-1.2h6.9L18 16.5c-.32-.4-.24-.98.17-1.29.4-.31.98-.24 1.29.17l8.74 10.92c.3.38.2.93-.16 1.2-.33.25-.79.3-.94.3zm6.4-1.2c0 .66-.54 1.2-1.2 1.2h-3.2c-.66 0-1.2-.54-1.2-1.2V15.2c0-.66.54-1.2 1.2-1.2h3.2c.66 0 1.2.54 1.2 1.2v11.9z" />
@@ -276,34 +277,30 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
           </div>
         )}
 
-        {/* 4. CỤM NÚT CHÍNH (Nút Chatbot AI làm trung tâm + Nút toggle Speed Dial) */}
         <div className="flex items-center gap-2">
-          {/* Nút toggle tiện ích Speed Dial (ẩn khi đang mở chat) */}
           {!isOpen && (
             <button
               onClick={() => setIsSpeedDialOpen(!isSpeedDialOpen)}
               className={`w-9 h-9 rounded-full border-2 border-charcoal-900 flex items-center justify-center transition-all ${
-                isSpeedDialOpen 
-                  ? 'bg-charcoal-900 text-white rotate-45 shadow-[2px_2px_0px_#18181B]' 
+                isSpeedDialOpen
+                  ? 'bg-charcoal-900 text-white rotate-45 shadow-[2px_2px_0px_#18181B]'
                   : 'bg-white hover:bg-stone-100 text-charcoal-800 shadow-[2px_2px_0px_#18181B] hover:-translate-y-0.5'
               }`}
-              title={isSpeedDialOpen ? 'Đóng tiện ích' : 'Kênh hỗ trợ nhanh (Zalo, Học thử 0đ)'}
+              title={isSpeedDialOpen ? 'Đóng tiện ích' : 'Kênh hỗ trợ nhanh (Zalo, Messenger, Học thử 0đ)'}
               aria-label="Kênh hỗ trợ khác"
             >
               <span className="text-base font-black leading-none">{isSpeedDialOpen ? '×' : '+'}</span>
             </button>
           )}
 
-          {/* NÚT CHATBOT CHÍNH */}
           <button
             onClick={() => (isOpen ? setIsOpen(false) : handleOpen())}
             className={`group relative flex items-center gap-2 p-3 sm:px-4 sm:py-3 rounded-full border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] hover:shadow-[4px_4px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all ${
               isOpen ? 'bg-charcoal-900 text-amber-300' : 'bg-brand-400 hover:bg-brand-300 text-charcoal-900'
             }`}
             aria-label={isOpen ? 'Đóng cửa sổ chat' : 'Mở chatbot tư vấn'}
-            title="Tư vấn nghệ thuật Số Không"
+            title="Tư vấn Lớp Vẽ Số Không"
           >
-            {/* Online green indicator (Crisp glow dot, no heavy GPU layer invalidation) */}
             {!isOpen && (
               <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
                 <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white shadow-[0_0_8px_#10B981]"></span>
@@ -325,11 +322,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
 
       </aside>
 
-      {/* ================= CỬA SỔ CHATBOT (BÊN PHẢI - BOTTOM-RIGHT) ================= */}
       {isOpen && (
         <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[390px] h-[540px] max-h-[82vh] bg-[#FFFDF9] rounded-3xl border-2 border-charcoal-900 shadow-[8px_8px_0px_0px_#18181B] flex flex-col overflow-hidden animate-fadeIn">
           
-          {/* Header */}
           <div className="bg-gradient-to-r from-brand-300 via-amber-200 to-yellow-100 p-3.5 border-b-2 border-charcoal-900 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="relative">
@@ -338,10 +333,10 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
               </div>
               <div>
                 <h4 className="font-heading font-black text-xs sm:text-sm text-charcoal-900 leading-tight">
-                  Cô Mai – Tư Vấn Mỹ Thuật
+                  Tư Vấn Lớp Vẽ Số Không
                 </h4>
                 <p className="text-[10px] font-semibold text-emerald-800 flex items-center gap-1">
-                  <span>●</span> Trực tuyến • Phản hồi tức thì
+                  <span>●</span> Trực tuyến • Hỗ trợ 5 CS HN &amp; HP
                 </p>
               </div>
             </div>
@@ -364,16 +359,14 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
             </div>
           </div>
 
-          {/* Quick Notification Ribbon */}
           <div className="bg-amber-100/90 py-1.5 px-3 border-b border-amber-200 text-[11px] text-amber-950 flex items-center justify-between">
             <span className="flex items-center gap-1 font-bold">
               <Sparkles className="w-3 h-3 text-amber-600" />
-              Tài trợ 100% học phí buổi thử 0đ
+              Học thử 0đ + Ưu đãi đến {STUDIO_BRAND.promoDiscount}
             </span>
             <span className="font-mono text-[10px] text-amber-800">5 CS HN &amp; HP</span>
           </div>
 
-          {/* Message Stream */}
           <div className="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs">
             {messages.map((msg) => (
               <div
@@ -389,14 +382,13 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                 >
                   {renderFormattedText(msg.text)}
 
-                  {/* Quick Branch Option Buttons when chatbot asks customer for branch */}
                   {msg.branchOptions && !leadFormSubmitted && (
                     <div className="mt-2.5 pt-2 border-t border-amber-200/80">
                       <p className="text-[11px] font-bold text-amber-950 mb-1.5 flex items-center gap-1">
                         <span>📍</span> Bấm chọn nhanh cơ sở bạn muốn học:
                       </p>
                       <div className="flex flex-wrap gap-1.5">
-                        {msg.branchOptions.map(opt => (
+                        {msg.branchOptions.map((opt) => (
                           <button
                             key={opt.id}
                             type="button"
@@ -410,7 +402,6 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                     </div>
                   )}
 
-                  {/* Contextual Quick Replies Buttons */}
                   {msg.quickReplies && !leadFormSubmitted && (
                     <div className="mt-2.5 pt-2 border-t border-amber-200/70">
                       <div className="flex flex-wrap gap-1.5">
@@ -429,7 +420,6 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                   )}
                 </div>
 
-                {/* In-chat Mini Lead Form */}
                 {msg.showLeadCard && !leadFormSubmitted && (
                   <div className="mt-2.5 p-3 bg-amber-50 rounded-2xl border-2 border-amber-300 max-w-[92%] shadow-sm">
                     <div className="flex items-center gap-1.5 text-amber-900 font-heading font-black text-xs mb-2">
@@ -440,9 +430,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                     <form onSubmit={handleMiniLeadSubmit} className="space-y-2">
                       <input
                         type="text"
-                        placeholder="Họ tên của bạn hoặc bé..."
+                        placeholder="Họ tên phụ huynh hoặc học viên..."
                         value={leadFormData.name}
-                        onChange={e => setLeadFormData({ ...leadFormData, name: e.target.value })}
+                        onChange={(e) => setLeadFormData({ ...leadFormData, name: e.target.value })}
                         className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-charcoal-900"
                       />
 
@@ -451,7 +441,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                         placeholder="Số điện thoại / Zalo *"
                         required
                         value={leadFormData.phone}
-                        onChange={e => setLeadFormData({ ...leadFormData, phone: e.target.value })}
+                        onChange={(e) => setLeadFormData({ ...leadFormData, phone: e.target.value })}
                         className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-charcoal-900"
                       />
 
@@ -476,20 +466,20 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                               : 'bg-white text-charcoal-700 border-stone-200'
                           }`}
                         >
-                          🖌️ Người Lớn
+                          🖌️ Người Lớn / Online
                         </button>
                       </div>
 
                       <select
                         value={leadFormData.branch}
-                        onChange={e => setLeadFormData({ ...leadFormData, branch: e.target.value })}
+                        onChange={(e) => setLeadFormData({ ...leadFormData, branch: e.target.value })}
                         className="w-full px-2 py-1.5 rounded-lg border border-amber-300 text-[11px] outline-none bg-white"
                       >
-                        <option value="hn-badinh">CS1: Ba Đình - Hà Nội</option>
-                        <option value="hn-caugiay">CS2: Cầu Giấy - Hà Nội</option>
-                        <option value="hn-tayho">CS3: Tây Hồ - Hà Nội</option>
-                        <option value="hp-lechan">CS4: Lê Chân - Hải Phòng</option>
-                        <option value="hp-ngoquyen">CS5: Ngô Quyền - Hải Phòng</option>
+                        {STUDIO_BRANCHES.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {b.optionLabel}
+                          </option>
+                        ))}
                       </select>
 
                       <button
@@ -512,14 +502,13 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                   <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
                   <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce"></span>
                 </span>
-                <span className="text-[11px] italic">Cô Mai đang soạn tin...</span>
+                <span className="text-[11px] italic">Tư vấn viên đang soạn tin...</span>
               </div>
             )}
 
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Suggestion Chips */}
           <div className="p-2 bg-amber-50/60 border-t border-amber-200/80 overflow-x-auto flex gap-1.5 no-scrollbar">
             {quickPrompts.map((prompt, idx) => (
               <button
@@ -532,7 +521,6 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
             ))}
           </div>
 
-          {/* Input Bar */}
           <div className="p-3 bg-white border-t border-amber-200">
             <form
               onSubmit={(e) => {
@@ -564,7 +552,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                 <ShieldCheck className="w-3 h-3 text-emerald-600" />
                 Bảo mật 100%
               </span>
-              <span>Hotline: <strong className="text-charcoal-800">0988.123.456</strong></span>
+              <span>Hotline: <strong className="text-charcoal-800">{STUDIO_BRAND.hotlineDisplay}</strong></span>
             </div>
           </div>
 

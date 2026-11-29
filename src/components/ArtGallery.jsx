@@ -1,93 +1,139 @@
 import React, { useState } from 'react';
-import { Eye, Heart, Sparkles, Filter, X } from 'lucide-react';
+import { Eye, Sparkles, Filter, X, ExternalLink, Palette } from 'lucide-react';
+import { STUDIO_BRAND } from '../data/studioData';
 
 export const ArtGallery = ({ onOpenTrialModal }) => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedArtwork, setSelectedArtwork] = useState(null);
 
+  // 100% ảnh thực tế từ Fanpage Lớp vẽ số không & xưởng vẽ
   const artworks = [
     {
       id: 1,
-      title: 'Vườn Hướng Dương Nắng Vàng',
-      author: 'Bé Minh An – 7 tuổi',
-      category: 'kids',
+      title: 'Đêm Rằm Trung Thu & Thỏ Ngọc',
+      author: 'Học viên nhí • Lớp Vẽ Số Không',
+      category: 'studio_fb',
       medium: 'Sáp dầu & Màu nước',
-      milestone: 'Bắt đầu từ số 0 (Khóa 2 tháng)',
-      image: '/assets/art_kids_sunflower.jpg',
-      comment: 'Bé tự tin phối màu ấm sáng và hoàn thiện tranh độc lập không cần cô cầm tay.',
-      likes: 128
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_01.jpg',
+      comment: 'Bé tự lên ý tưởng kể chuyện đêm trăng rằm với bánh nướng, đèn lồng và hai chú thỏ ngọc — 100% tự vẽ không vẽ hộ.',
     },
     {
       id: 2,
-      title: 'Hoàng Hôn Hồ Suối Vàng',
-      author: 'Anh Đức Hải – 32 tuổi (Kỹ sư)',
-      category: 'adults',
-      medium: 'Acrylic trên canvas 40x50cm',
-      milestone: 'Sau 6 buổi học người lớn',
-      image: '/assets/art_adult_landscape.jpg',
-      comment: 'Làm chủ kỹ thuật đắp màu tạo khối mây và bóng nước phản chiếu.',
-      likes: 215
+      title: 'Nàng Bạch Tuyết & Táo Đỏ',
+      author: 'Học viên Cấp 2 • Tăng Tốc',
+      category: 'studio_fb',
+      medium: 'Màu nước & Nhân vật',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_04.jpg',
+      comment: 'Kỹ thuật dựng hình nhân vật Chibi đáng yêu kết hợp độ loang màu nước trong trẻo và tả khối quả táo nổi bật.',
     },
     {
       id: 3,
-      title: 'Bình Hoa Hồng Cổ Mùa Thu',
-      author: 'Chị Thảo My – 27 tuổi (Marketing)',
-      category: 'adults',
-      medium: 'Sơn dầu thư giãn',
-      milestone: 'Hoàn thiện sau 8 buổi',
-      image: '/assets/art_adult_floral.jpg',
-      comment: 'Bức tranh đầu tay hoàn chỉnh để treo trang trí phòng khách tại nhà.',
-      likes: 184
+      title: 'Khay Sushi Nhật Bản Sắc Màu',
+      author: 'Học viên Cấp 2 • Tăng Tốc',
+      category: 'studio_fb',
+      medium: 'Acrylic trên toan',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_05.jpg',
+      comment: 'Bố cục góc nhìn từ trên xuống rõ ràng, nét đi chắc tay và phối sắc độ nóng – lạnh vô cùng bắt mắt.',
     },
     {
       id: 4,
-      title: 'Sắc Màu Tuổi Thơ & Cảm Xúc',
-      author: 'Bé Bảo Nam – 5 tuổi',
-      category: 'kids',
-      medium: 'Gouache & Cọ lông mềm',
-      milestone: 'Học viên lớp Mầm Sáng Tạo',
-      image: '/assets/art_kids_colors.jpg',
-      comment: 'Phát triển tư duy màu tương phản và khả năng tập trung kiên nhẫn.',
-      likes: 96
+      title: 'Chú Nai & Hoa Cẩm Tú Cầu',
+      author: 'Học viên Cấp 3 • Bứt Phá',
+      category: 'studio_fb',
+      medium: 'Acrylic nền tối nâng cao',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_06.jpg',
+      comment: 'Tả chất lông động vật mềm mại cùng kỹ thuật chấm mảng hoa cẩm tú cầu nổi bật trên nền tối đầy chiều sâu.',
     },
     {
       id: 5,
-      title: 'Tĩnh Vật Trái Cây & Bình Thủy Tinh',
-      author: 'Chị Hoàng Oanh – 35 tuổi (Kế toán)',
-      category: 'adults',
-      medium: 'Sơn dầu cổ điển',
-      milestone: 'Sau 1 khóa cơ bản',
-      image: '/assets/art_adult_stilllife.jpg',
-      comment: 'Kỹ thuật ánh sáng sáng - tối (Chiaroscuro) được kiểm soát xuất sắc.',
-      likes: 162
+      title: 'Bình Hoa Cúc Trắng Nền Đêm',
+      author: 'Học viên nhí • Lớp Vẽ Số Không',
+      category: 'studio_fb',
+      medium: 'Acrylic trên toan',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_07.jpg',
+      comment: 'Luyện kỹ thuật chuyển màu bầu trời đêm và xếp lớp cánh hoa cúc trắng nổi bật trên chiếc bình chấm bi đỏ.',
     },
     {
       id: 6,
-      title: 'Bảng Màu Rực Rỡ Của Em',
-      author: 'Bé Gia Hân – 9 tuổi',
-      category: 'kids',
-      medium: 'Màu nước cơ bản',
-      milestone: 'Lớp Năng Khiếu Nhí',
-      image: '/assets/art_kids_palette.jpg',
-      comment: 'Bé thỏa sức thể hiện góc nhìn cá nhân về thế giới xung quanh.',
-      likes: 110
+      title: 'Sắc Màu Trái Cây Nhiệt Đới',
+      author: 'Học viên Cấp 2 • Tăng Tốc',
+      category: 'studio_fb',
+      medium: 'Acrylic tương phản',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_08.jpg',
+      comment: 'Khả năng pha màu bậc 2, bậc 3 tươi trong và quan sát chi tiết từng tép bưởi, lát cam, dâu tây cực kỳ tỉ mỉ.',
     },
     {
       id: 7,
-      title: 'Nhịp Điệu Không Gian & Trừu Tượng',
-      author: 'Bạn Tuấn Kiệt – 22 tuổi (Sinh viên)',
-      category: 'adults',
-      medium: 'Acrylic bay & cọ xước',
-      milestone: 'Khóa Nâng cao tự do',
-      image: '/assets/art_adult_abstract.jpg',
-      comment: 'Tác phẩm giải tỏa cảm xúc sau chuỗi ngày thi cử áp lực.',
-      likes: 175
-    }
+      title: 'Chú Bọ Rùa & Hoa Cúc Vàng',
+      author: 'Học viên Cấp 1–2 • Lớp Vẽ Số Không',
+      category: 'studio_fb',
+      medium: 'Acrylic trên toan',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_10.jpg',
+      comment: 'Tác phẩm rực rỡ sắc vàng – đỏ tương phản sinh động, giúp con rèn sự kiên nhẫn và tự tin trưng bày tại xưởng.',
+    },
+    {
+      id: 8,
+      title: 'Đầm Sen Mùa Hạ Khổ Lớn',
+      author: 'Học viên nhí • Lớp Vẽ Số Không',
+      category: 'studio_fb',
+      medium: 'Acrylic trên toan khổ lớn',
+      milestone: 'Ảnh thực tế tại lớp',
+      image: '/assets/fb/fb_student_11.jpg',
+      comment: 'Tư duy không gian xa – gần trên khổ toan lớn cùng câu chuyện thuyền giấy trôi giữa đầm sen đầy trí tưởng tượng.',
+    },
+    {
+      id: 9,
+      title: 'Ngọn Hải Đăng Hoàng Hôn',
+      author: 'Học viên bắt đầu từ số 0',
+      category: 'canvas',
+      medium: 'Acrylic trên canvas',
+      milestone: 'Tác phẩm trên toan',
+      image: '/assets/fb/art_lighthouse.webp',
+      comment: 'Làm chủ kỹ thuật hòa sắc hoàng hôn ấm áp và tạo bóng nước phản chiếu sinh động trên toan canvas.',
+    },
+    {
+      id: 10,
+      title: 'Bình Hoa Hướng Dương & Cúc Hồng',
+      author: 'Lớp Mọi Lứa Tuổi • Số Không',
+      category: 'canvas',
+      medium: 'Acrylic trên canvas',
+      milestone: 'Tác phẩm trên toan',
+      image: '/assets/fb/art_flowers.webp',
+      comment: 'Tranh tĩnh vật hoa tươi sáng, đắp màu nổi có chiều sâu — hoàn thiện mang về treo trang trí nhà cửa.',
+    },
+    {
+      id: 11,
+      title: 'Chú Capybara Thư Giãn',
+      author: 'Học viên lớp sáng tạo',
+      category: 'canvas',
+      medium: 'Acrylic trên canvas',
+      milestone: 'Tác phẩm trên toan',
+      image: '/assets/fb/art_capybara.webp',
+      comment: 'Chủ đề động vật đáng yêu được các bạn nhỏ đặc biệt yêu thích, luyện nét cọ tạo khối lông và gợn sóng nước.',
+    },
+    {
+      id: 12,
+      title: 'Ngôi Nhà Nấm Đêm Sao',
+      author: 'Học viên Cấp 1 • Khởi Động',
+      category: 'canvas',
+      medium: 'Acrylic trên canvas',
+      milestone: 'Tác phẩm trên toan',
+      image: '/assets/fb/art_mushroom.webp',
+      comment: 'Rèn luyện nét cong – thẳng cơ bản và phối màu cổ tích rực rỡ cho các bạn nhỏ mới làm quen màu Acrylic.',
+    },
   ];
 
-  const filteredArtworks = activeFilter === 'all'
-    ? artworks
-    : artworks.filter(a => a.category === activeFilter);
+  const filteredArtworks =
+    activeFilter === 'all'
+      ? artworks
+      : artworks.filter((a) => a.category === activeFilter);
 
   return (
     <section id="tac-pham" className="py-16 lg:py-20 bg-white relative">
@@ -97,15 +143,14 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 bg-amber-100 text-charcoal-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300 uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            Trưng Bày Tác Phẩm
+            Phòng Trưng Bày Tác Phẩm Thật
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-heading font-black tracking-tight text-charcoal-900">
-            Tác phẩm thực tế từ học viên Số Không
+            Khoảnh khắc &amp; Tác phẩm từ học viên Lớp Vẽ Số Không
           </h2>
           <p className="mt-3 text-sm sm:text-base text-charcoal-600">
-            100% tác phẩm dưới đây được vẽ bởi học viên bắt đầu từ con số 0, 
-            không qua chỉnh sửa hay vẽ hộ.
+            100% tác phẩm do chính tay học viên hoàn thiện theo đúng tôn chỉ <strong>"{STUDIO_BRAND.manifesto}"</strong>.
           </p>
 
           {/* Filter Pills */}
@@ -119,27 +164,27 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
               }`}
             >
               <Filter className="w-3.5 h-3.5" />
-              Tất cả tác phẩm ({artworks.length})
+              Tất cả ({artworks.length})
             </button>
             <button
-              onClick={() => setActiveFilter('kids')}
+              onClick={() => setActiveFilter('studio_fb')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
-                activeFilter === 'kids'
+                activeFilter === 'studio_fb'
                   ? 'bg-brand-400 text-charcoal-900 shadow-md border-2 border-charcoal-900'
                   : 'bg-amber-50 text-charcoal-700 hover:bg-amber-100 border border-amber-200'
               }`}
             >
-              🎨 Tranh Bé (4–15 tuổi)
+              📸 Học viên tại lớp (Fanpage)
             </button>
             <button
-              onClick={() => setActiveFilter('adults')}
+              onClick={() => setActiveFilter('canvas')}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
-                activeFilter === 'adults'
+                activeFilter === 'canvas'
                   ? 'bg-stone-800 text-amber-200 shadow-md'
                   : 'bg-amber-50 text-charcoal-700 hover:bg-amber-100 border border-amber-200'
               }`}
             >
-              🖌️ Tranh Người Lớn (16+)
+              🖼️ Cận cảnh tranh Canvas
             </button>
           </div>
         </div>
@@ -151,15 +196,14 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
               key={art.id}
               className="group bg-[#FFFDF9] rounded-3xl overflow-hidden border-2 border-amber-200/90 hover:border-charcoal-900 transition-all duration-300 hover:shadow-[4px_4px_0px_0px_#18181B] flex flex-col"
             >
-              {/* Image with overlay */}
               <div
-                className="relative h-64 sm:h-72 overflow-hidden cursor-pointer bg-stone-100"
+                className="relative h-72 overflow-hidden cursor-pointer bg-stone-100"
                 onClick={() => setSelectedArtwork(art)}
               >
                 <img
                   src={art.image}
                   alt={art.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-charcoal-900/0 group-hover:bg-charcoal-900/30 transition-colors flex items-center justify-center">
@@ -168,31 +212,28 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                   </span>
                 </div>
 
-                {/* Milestone Badge on Image */}
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-amber-300 text-[11px] font-bold text-charcoal-800 shadow-sm">
                   {art.milestone}
                 </div>
 
-                {/* Category Chip */}
                 <div className="absolute top-3 right-3">
                   <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
-                    art.category === 'kids'
+                    art.category === 'studio_fb'
                       ? 'bg-amber-400 text-charcoal-900 border border-amber-500'
                       : 'bg-charcoal-900 text-amber-200 border border-stone-700'
                   }`}>
-                    {art.category === 'kids' ? 'Lớp Trẻ Em' : 'Lớp Người Lớn'}
+                    {art.category === 'studio_fb' ? 'Tại lớp' : 'Canvas'}
                   </span>
                 </div>
               </div>
 
-              {/* Artwork Information */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="font-heading font-black text-lg text-charcoal-900 leading-snug mb-1">
                     {art.title}
                   </h3>
                   
-                  <div className="flex items-center justify-between text-xs text-amber-800 font-bold mb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-amber-800 font-bold mb-3">
                     <span className="font-hand text-base text-stone-800">{art.author}</span>
                     <span className="bg-amber-100 px-2 py-0.5 rounded text-[11px] font-mono text-charcoal-700">
                       {art.medium}
@@ -205,21 +246,34 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between">
-                  <span className="text-[11px] text-charcoal-500 flex items-center gap-1">
-                    <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-                    <span>{art.likes} lượt yêu thích</span>
+                  <span className="text-[11px] text-charcoal-500 flex items-center gap-1 font-medium">
+                    <Palette className="w-3.5 h-3.5 text-amber-600" />
+                    <span>100% học viên tự hoàn thiện</span>
                   </span>
 
                   <button
                     onClick={onOpenTrialModal}
                     className="text-xs font-bold text-amber-800 hover:text-amber-950 underline decoration-amber-400 decoration-2 underline-offset-4"
                   >
-                    Đăng ký vẽ thử →
+                    Đăng ký học thử →
                   </button>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Link to Facebook Fanpage for more real photos */}
+        <div className="mt-10 text-center">
+          <a
+            href={STUDIO_BRAND.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-amber-50 text-charcoal-900 font-heading font-bold text-xs sm:text-sm rounded-2xl border-2 border-charcoal-900 shadow-[3px_3px_0px_#18181B] hover:-translate-y-0.5 transition-all"
+          >
+            <span>Xem thêm hàng trăm tác phẩm mới nhất trên Fanpage Lớp vẽ số không</span>
+            <ExternalLink className="w-4 h-4 text-amber-700" />
+          </a>
         </div>
 
         {/* Lightbox Modal */}
@@ -235,6 +289,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
               <button
                 onClick={() => setSelectedArtwork(null)}
                 className="absolute top-4 right-4 z-10 w-9 h-9 bg-charcoal-900 text-white rounded-full flex items-center justify-center hover:bg-stone-800 transition-colors"
+                aria-label="Đóng"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -258,11 +313,11 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                 </div>
 
                 <p className="text-sm font-semibold text-amber-700 mb-2 font-hand text-lg">
-                  Tác giả: {selectedArtwork.author} • Chất liệu: {selectedArtwork.medium}
+                  {selectedArtwork.author} • Chất liệu: {selectedArtwork.medium}
                 </p>
 
                 <p className="text-sm text-charcoal-700 leading-relaxed bg-amber-50 p-3 rounded-xl border border-amber-200 mb-4">
-                  <strong>Nhận xét chuyên môn:</strong> {selectedArtwork.comment}
+                  <strong>Điểm nổi bật:</strong> {selectedArtwork.comment}
                 </p>
 
                 <div className="flex justify-end gap-3">
@@ -279,7 +334,7 @@ export const ArtGallery = ({ onOpenTrialModal }) => {
                     }}
                     className="px-5 py-2 bg-brand-400 text-charcoal-900 font-bold text-xs rounded-xl border-2 border-charcoal-900 shadow-[2px_2px_0px_#18181B]"
                   >
-                    Đăng ký học thử để vẽ tranh như thế này
+                    Đăng ký học thử miễn phí (0đ)
                   </button>
                 </div>
               </div>

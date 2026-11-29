@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BrandStamp } from './Doodles';
 import { Menu, X, Calendar, Sparkles } from 'lucide-react';
+import { STUDIO_BRAND } from '../data/studioData';
 
 export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,7 +28,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
       onNavigate(target);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      // It's an anchor section on the home page (lo-trinh, tac-pham, cam-nhan, faq)
+      // Anchor section on home page (lo-trinh, tac-pham, co-so, cam-nhan, faq)
       if (currentView !== 'home') {
         onNavigate('home');
         setTimeout(() => {
@@ -63,19 +64,18 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
           >
             <BrandStamp className="w-8 h-8 sm:w-9 sm:h-9 transition-transform group-hover:rotate-12 duration-300 flex-shrink-0" />
             <div className="flex flex-col">
-              <span className="font-heading font-black text-xl sm:text-2xl tracking-tight text-charcoal-900 leading-none">
-                SỐ KHÔNG
+              <span className="font-heading font-black text-lg sm:text-xl tracking-tight text-charcoal-900 leading-none">
+                LỚP VẼ SỐ KHÔNG
               </span>
-              <span className="text-[10px] font-semibold text-charcoal-500 tracking-wider uppercase font-sans">
-                Zero Art Studio
+              <span className="text-[10px] font-semibold text-charcoal-500 tracking-wider uppercase font-sans mt-0.5">
+                {STUDIO_BRAND.subName} • 5 Cơ Sở
               </span>
             </div>
           </button>
 
           {/* ================= 2. DESKTOP NAVIGATION LINKS (CENTER) ================= */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
             
-            {/* Trang chủ */}
             <button
               onClick={() => handleNavClick('home')}
               className={`px-3 py-1.5 text-xs xl:text-sm font-semibold rounded-full transition-all whitespace-nowrap ${
@@ -87,7 +87,6 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               Trang chủ
             </button>
 
-            {/* Lớp Trẻ Em (Dedicated Page) */}
             <button
               onClick={() => handleNavClick('kids')}
               className={`px-3 py-1.5 text-xs xl:text-sm font-bold rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
@@ -103,7 +102,6 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               </span>
             </button>
 
-            {/* Lớp Người Lớn (Dedicated Page) */}
             <button
               onClick={() => handleNavClick('adults')}
               className={`px-3 py-1.5 text-xs xl:text-sm font-bold rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
@@ -113,13 +111,9 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-stone-700 flex-shrink-0" />
-              <span>Lớp Người Lớn</span>
-              <span className="text-[10px] text-stone-600 font-extrabold opacity-75 hidden xl:inline">
-                (16+)
-              </span>
+              <span>Người Lớn &amp; Online</span>
             </button>
 
-            {/* Lộ trình */}
             <button
               onClick={() => handleNavClick('lo-trinh')}
               className="px-3 py-1.5 text-xs xl:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 hover:bg-amber-50 rounded-full transition-all whitespace-nowrap"
@@ -127,7 +121,6 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               Lộ trình
             </button>
 
-            {/* Tác phẩm */}
             <button
               onClick={() => handleNavClick('tac-pham')}
               className="px-3 py-1.5 text-xs xl:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 hover:bg-amber-50 rounded-full transition-all whitespace-nowrap"
@@ -135,15 +128,13 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               Tác phẩm
             </button>
 
-            {/* Cảm nhận (Ẩn trên màn hình vừa, hiện trên xl) */}
             <button
-              onClick={() => handleNavClick('cam-nhan')}
-              className="hidden xl:inline-block px-3 py-1.5 text-xs xl:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 hover:bg-amber-50 rounded-full transition-all whitespace-nowrap"
+              onClick={() => handleNavClick('co-so')}
+              className="px-3 py-1.5 text-xs xl:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 hover:bg-amber-50 rounded-full transition-all whitespace-nowrap"
             >
-              Cảm nhận
+              5 Cơ sở
             </button>
 
-            {/* Hỏi đáp */}
             <button
               onClick={() => handleNavClick('faq')}
               className="hidden 2xl:inline-block px-3 py-1.5 text-xs xl:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 hover:bg-amber-50 rounded-full transition-all whitespace-nowrap"
@@ -155,7 +146,6 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
           {/* ================= 3. CTA ACTION (RIGHT) ================= */}
           <div className="flex items-center gap-2 flex-shrink-0">
             
-            {/* High-Converting CTA Button: Single-line, perfectly balanced */}
             <button
               onClick={onOpenTrialModal}
               className="relative inline-flex items-center justify-center gap-1.5 px-4 py-2 sm:py-2.5 bg-brand-400 hover:bg-brand-300 text-charcoal-900 font-heading font-black text-xs sm:text-sm rounded-full border-2 border-charcoal-900 shadow-[2px_2px_0px_0px_#18181B] hover:shadow-[3px_3px_0px_0px_#18181B] hover:-translate-y-0.5 active:translate-y-0.5 transition-all whitespace-nowrap"
@@ -164,7 +154,6 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               <span>Đăng ký học thử (0đ)</span>
             </button>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl text-charcoal-800 hover:bg-amber-100 border border-amber-200 transition-colors flex-shrink-0"
@@ -204,7 +193,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
                   4–15t
                 </span>
               </div>
-              <span className="text-amber-700 text-xs font-semibold">Trang riêng →</span>
+              <span className="text-amber-700 text-xs font-semibold">3 Cấp độ →</span>
             </button>
 
             <button
@@ -214,12 +203,12 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               }`}
             >
               <div className="flex items-center gap-2">
-                <span>🖌️ Mỹ Thuật Người Lớn</span>
+                <span>🖌️ Mỹ Thuật Người Lớn &amp; Online</span>
                 <span className="text-[10px] bg-stone-200 text-charcoal-800 px-1.5 py-0.5 rounded-full font-black">
                   16+
                 </span>
               </div>
-              <span className="text-amber-600 text-xs font-semibold">Trang riêng →</span>
+              <span className="text-amber-600 text-xs font-semibold">Chi tiết →</span>
             </button>
 
             <div className="pt-2 border-t border-amber-100 my-1 space-y-1">
@@ -227,13 +216,19 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
                 onClick={() => handleNavClick('lo-trinh')}
                 className="w-full text-left px-3 py-1.5 text-xs font-medium text-charcoal-700 hover:bg-amber-50 rounded-lg"
               >
-                Lộ trình 5 bước cá nhân hóa
+                Lộ trình cá nhân hóa 5 bước
               </button>
               <button
                 onClick={() => handleNavClick('tac-pham')}
                 className="w-full text-left px-3 py-1.5 text-xs font-medium text-charcoal-700 hover:bg-amber-50 rounded-lg"
               >
                 Tác phẩm học viên thực tế
+              </button>
+              <button
+                onClick={() => handleNavClick('co-so')}
+                className="w-full text-left px-3 py-1.5 text-xs font-medium text-charcoal-700 hover:bg-amber-50 rounded-lg"
+              >
+                Hệ thống 5 cơ sở Hà Nội &amp; Hải Phòng
               </button>
               <button
                 onClick={() => handleNavClick('cam-nhan')}
@@ -262,7 +257,7 @@ export const Navbar = ({ currentView = 'home', onNavigate, onOpenTrialModal }) =
               </button>
 
               <div className="text-center text-xs text-charcoal-600 pt-1">
-                Hotline hỗ trợ: <a href="tel:0988123456" className="font-bold text-charcoal-900 underline">0988.123.456</a>
+                Hotline tư vấn: <a href={`tel:${STUDIO_BRAND.hotlineTel}`} className="font-bold text-charcoal-900 underline">{STUDIO_BRAND.hotlineDisplay}</a>
               </div>
             </div>
           </div>

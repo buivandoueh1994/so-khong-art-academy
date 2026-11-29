@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Star, Quote, Heart, CheckCircle, Sparkles } from 'lucide-react';
+import { STUDIO_BRAND } from '../data/studioData';
 
 export const Testimonials = () => {
   const [filter, setFilter] = useState('all');
@@ -11,47 +12,47 @@ export const Testimonials = () => {
       name: 'Chị Lan Hương',
       role: 'Phụ huynh bé Minh An (7 tuổi)',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
-      branch: 'Cơ sở Ba Đình - Hà Nội',
-      course: 'Lớp Vẽ Sáng Tạo Trẻ Em',
+      branch: 'CS1 Thanh Xuân — 96B Nguyễn Huy Tưởng',
+      course: 'Cấp 2: Tăng Tốc (7–11 tuổi)',
       rating: 5,
-      content: 'Bé nhà mình trước đây rất hiếu động, ngồi làm gì không quá 5 phút. Học ở Số Không được 3 tháng, giờ con có thể tự giác ngồi tập trung 2 tiếng vẽ say sưa. Thầy cô ở đây rất kiên nhẫn, không bao giờ cầm tay vẽ hộ mà luôn hỏi bé muốn thể hiện điều gì.',
-      highlight: 'Bé tập trung hơn và vui vẻ tự tin biểu đạt cảm xúc'
+      content: 'Trước đây con rất mê điện thoại, ngồi học gì cũng nhanh chán. Từ ngày sang Số Không ở Nguyễn Huy Tưởng, cuối tuần nào con cũng hào hứng đòi đi vẽ. Thích nhất là các cô không hề vẽ hộ hay dựng hình hộ, nên tranh con mang về rất tự nhiên và đúng cá tính của bé.',
+      highlight: 'Con rời xa điện thoại, tự tin tự vẽ 100% không cần cô cầm tay'
     },
     {
       id: 2,
-      type: 'adult',
-      name: 'Chị Mai Phương',
-      role: 'Nhân viên Marketing (28 tuổi)',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-      branch: 'Cơ sở Lê Chân - Hải Phòng',
-      course: 'Mỹ Thuật Người Lớn Thư Giãn',
-      rating: 5,
-      content: 'Công việc marketing rất nhiều deadline căng thẳng. Tối thứ 4 đến xưởng vẽ là khoảng thời gian chữa lành nhất trong tuần của mình. Không gian ngập tràn mùi toan vẽ, nhạc lofi êm dịu, và đặc biệt thầy giáo chỉ dẫn từng nét cọ từ số 0 rất dễ hiểu.',
-      highlight: 'Không gian chữa lành tuyệt vời sau giờ làm việc'
-    },
-    {
-      id: 3,
       type: 'parent',
       name: 'Anh Trần Quốc Huy',
       role: 'Phụ huynh bé Bảo Nam (6 tuổi)',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-      branch: 'Cơ sở Cầu Giấy - Hà Nội',
-      course: 'Khóa Khởi Động Sắc Màu',
+      branch: 'CS2 Yên Hòa — Cầu Giấy, Hà Nội',
+      course: 'Cấp 1: Khởi Động (4–6 tuổi)',
       rating: 5,
-      content: 'Rất ưng ý với việc xưởng gửi ảnh tiến độ và nhận xét của thầy cô sau mỗi buổi học. Mình bận đi làm nhưng vẫn nắm rõ hôm nay con học được gì, phối màu gì. Tranh con vẽ xong được thầy cô ép nhiệt và đóng khung rất chỉn chu mang về treo.',
-      highlight: 'Báo cáo tiến độ ảnh sau từng buổi rất an tâm'
+      content: 'Buổi đầu đến được học thử miễn phí và kiểm tra năng khiếu rất kỹ, sau đó cô thiết kế lộ trình riêng chứ không dạy đại trà. Học phí đã bao gồm toàn bộ màu vẽ và dụng cụ nên bố mẹ rất nhàn, cuối khóa còn có triển lãm tranh để con tự thuyết trình trước cả lớp.',
+      highlight: 'Kiểm tra năng khiếu kỹ, bao trọn họa cụ và có triển lãm cuối khóa'
+    },
+    {
+      id: 3,
+      type: 'parent',
+      name: 'Chị Thu Trang',
+      role: 'Phụ huynh bé Gia Hân (10 tuổi)',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+      branch: 'CS4 Lê Chân — 169A Trại Lẻ, Hải Phòng',
+      course: 'Acrylic & Màu nước sáng tạo',
+      rating: 5,
+      content: 'Mình rất ưng lịch học ở Số Không vì có đủ ca chiều 14h30, 17h00 đến tối 19h00 từ thứ 3 tới chủ nhật, con đi học thêm ở trường về vẫn dễ sắp xếp. Bé học được thử từ sáp dầu, màu nước đến vẽ Acrylic trên toan nên lúc nào cũng háo hức.',
+      highlight: 'Lịch học linh hoạt, đa dạng chất liệu giúp con luôn hào hứng'
     },
     {
       id: 4,
       type: 'adult',
       name: 'Anh Hoàng Nam',
-      role: 'Kỹ sư phần mềm (34 tuổi)',
+      role: 'Học viên lớp 16+ (Mỹ Đình / Ngô Quyền)',
       avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-      branch: 'Cơ sở Ngô Quyền - Hải Phòng',
-      course: 'Lớp Vẽ Phong Cảnh Acrylic',
+      branch: 'CS5 Ngô Quyền — 43 Phạm Minh Đức, HP',
+      course: 'Mỹ Thuật Người Lớn — Acrylic & Ký họa',
       rating: 5,
-      content: 'Dân IT cả ngày nhìn màn hình code, tay chân rất cứng. Ban đầu tôi nghĩ mình không có hoa tay thì chẳng bao giờ vẽ được. Nhưng học thử 1 buổi thấy cách chia mảng màu của xưởng cực kỳ logic và dễ nắm bắt. Sau 8 buổi tôi đã tự tay vẽ tranh tặng sinh nhật vợ.',
-      highlight: 'Phương pháp logic, người chưa từng vẽ đều làm được'
+      content: 'Ban đầu nghĩ mình không có năng khiếu thì khó theo học, nhưng thầy cô tại Số Không hướng dẫn từng bước từ phác thảo đến pha màu cực kỳ dễ hiểu. Ca tối 19h–21h sau giờ làm đến xưởng vẽ vừa thư giãn đầu óc vừa có tranh đẹp mang về treo.',
+      highlight: 'Bắt đầu từ số 0 vẫn vẽ được tranh hoàn chỉnh nhờ phương pháp đúng'
     }
   ];
 
@@ -65,14 +66,14 @@ export const Testimonials = () => {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 bg-amber-100 text-charcoal-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300 uppercase tracking-wider mb-3">
             <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />
-            Đồng Hành Cùng Hơn 2.500+ Học Viên
+            Cộng Đồng {STUDIO_BRAND.fbFollowers} Phụ Huynh &amp; Học Viên
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-heading font-black tracking-tight text-charcoal-900">
-            Học viên & Phụ huynh nói gì về Số Không?
+            Phụ huynh &amp; Học viên chia sẻ về Số Không
           </h2>
           <p className="mt-3 text-sm sm:text-base text-charcoal-600">
-            Những chia sẻ chân thật nhất sau khi trải nghiệm xưởng vẽ và giáo trình may đo cá nhân.
+            Sự tiến bộ mỗi ngày và niềm vui khi cầm cọ của học viên chính là thước đo giá trị nhất tại 5 cơ sở Hà Nội &amp; Hải Phòng.
           </p>
 
           {/* Filter Pills */}
@@ -85,7 +86,7 @@ export const Testimonials = () => {
                   : 'bg-white text-charcoal-700 hover:bg-amber-100 border border-amber-200'
               }`}
             >
-              Tất cả nhận xét
+              Tất cả chia sẻ
             </button>
             <button
               onClick={() => setFilter('parent')}
@@ -120,8 +121,7 @@ export const Testimonials = () => {
               <Quote className="absolute top-6 right-6 w-8 h-8 text-amber-200 pointer-events-none" />
 
               <div>
-                {/* Rating stars & branch */}
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-1 text-amber-500">
                     {[...Array(rev.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
@@ -132,19 +132,16 @@ export const Testimonials = () => {
                   </span>
                 </div>
 
-                {/* Highlight Quote */}
                 <h4 className="font-heading font-bold text-base text-charcoal-900 mb-3 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-amber-500 flex-shrink-0" />
                   "{rev.highlight}"
                 </h4>
 
-                {/* Review Body */}
                 <p className="text-sm text-charcoal-700 leading-relaxed mb-6">
                   {rev.content}
                 </p>
               </div>
 
-              {/* Author footer */}
               <div className="flex items-center gap-3 pt-4 border-t border-amber-100">
                 <img
                   src={rev.avatar}
