@@ -13,7 +13,7 @@ const INITIAL_MESSAGES = [
   {
     id: 'msg-init-1',
     sender: 'bot',
-    text: 'Dạ trung tâm **Lớp Vẽ Số Không** xin chào anh/chị ạ! 🎨\n\nHiện trung tâm có **05 cơ sở tại Hà Nội & Hải Phòng** cùng **Lớp Online**, đang có ưu đãi học phí lên đến **25%** và **tặng buổi học thử miễn phí + kiểm tra năng khiếu**.\n\nAnh/chị đang tìm hiểu lớp vẽ cho **bé yêu (4–15 tuổi)** hay cho **người lớn (16+)** để em tư vấn chi tiết nhất ạ?'
+    text: 'Dạ trung tâm **Lớp Vẽ Số Không** xin chào ba mẹ và anh/chị ạ! 🎨\n\nTrung tâm có **05 cơ sở trực tiếp tại Hà Nội & Hải Phòng** (lớp giới hạn **tối đa 10 bạn** kèm **02 giáo viên chính + 01 trợ giảng**), hiện đang **tặng buổi học thử 02 tiếng miễn phí** + đánh giá lộ trình riêng và ưu đãi học phí hấp dẫn.\n\nMình đang tìm hiểu lớp vẽ cho **bé mấy tuổi** (hay lớp **Người lớn 16+**) và ở khu vực nào để em tư vấn sát nhất ạ?'
   }
 ];
 
@@ -61,7 +61,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('sokhong_chat_history_v2');
+      const saved = localStorage.getItem('sokhong_chat_history_v3');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -74,7 +74,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   useEffect(() => {
     try {
       if (messages.length > 0) {
-        localStorage.setItem('sokhong_chat_history_v2', JSON.stringify(messages));
+        localStorage.setItem('sokhong_chat_history_v3', JSON.stringify(messages));
       }
     } catch (e) {}
     scrollToBottom();
@@ -97,7 +97,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   const handleReset = () => {
     if (window.confirm('Bắt đầu cuộc trò chuyện mới?')) {
       setMessages(INITIAL_MESSAGES);
-      localStorage.removeItem('sokhong_chat_history_v2');
+      localStorage.removeItem('sokhong_chat_history_v3');
       setLeadFormSubmitted(false);
     }
   };
@@ -158,7 +158,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
       name: leadFormData.name || '',
       phone: leadFormData.phone,
       course: leadFormData.audience,
-      need: leadFormData.audience === 'kids' ? 'Lớp Vẽ Trẻ Em (4–15 tuổi)' : 'Mỹ Thuật Người Lớn (16+) & Online',
+      need: leadFormData.audience === 'kids' ? 'Lớp Vẽ Trẻ Em (4–15 tuổi)' : 'Lớp Vẽ Người Lớn (16+)',
       branch: leadFormData.branch,
       source: 'Chatbot - Mini Lead Card',
     });
@@ -179,11 +179,11 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   };
 
   const quickPrompts = [
-    '🎨 Lớp vẽ cho bé (4–15t)',
-    '🖌️ Người lớn & Lớp Online',
-    '⚡ Đăng ký học thử 0đ',
-    '📍 5 Cơ sở HN & Hải Phòng',
-    '💰 Học phí & Ưu đãi 25%',
+    '💰 Học phí & Ưu đãi mới nhất',
+    '⚡ Đặt buổi học thử 0đ (2h)',
+    '👩‍🎨 Sĩ số & Trình độ giáo viên',
+    '🎨 Dạy sáng tạo hay chép tranh?',
+    '🖌️ Lớp Người lớn (mẹ học cùng bé)',
   ];
 
   const renderFormattedText = (raw) => {

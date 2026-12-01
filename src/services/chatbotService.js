@@ -1,5 +1,5 @@
-// Knowledge Base & Smart Consultation Service for "LỚP VẼ SỐ KHÔNG" (Mỹ Thuật Số Không)
-// Đồng bộ 100% dữ liệu từ Fanpage: https://www.facebook.com/lopvesokhong
+// Smart Consultation Service for "LỚP VẼ SỐ KHÔNG" (Mỹ Thuật Số Không)
+// Chưng cất từ 35+ hội thoại Messenger thực chiến T10–T12/2026 & chạy trên 0₫ Cloudflare Workers AI
 
 import {
   STUDIO_BRAND,
@@ -9,7 +9,7 @@ import {
 } from '../data/studioData';
 import { sendLeadToTelegram } from './telegramService.js';
 import { sendLeadToGoogleSheet, formatBranchName } from './googleSheetService.js';
-import { askGemini } from './geminiService.js';
+import { askConsultationBrain } from './geminiService.js';
 
 export const STUDIO_KNOWLEDGE = {
   brand: `${STUDIO_BRAND.name} (${STUDIO_BRAND.subName})`,
@@ -23,9 +23,18 @@ export const STUDIO_KNOWLEDGE = {
 };
 
 export function extractPhoneNumber(text) {
+  const cleaned = String(text || '').replace(/[\s.-]/g, '');
   const phoneRegex = /(?:0|84|\+84)(?:3|5|7|8|9)[0-9]{8}\b/;
-  const match = text.replace(/[\s.-]/g, '').match(phoneRegex);
+  const match = cleaned.match(phoneRegex);
   return match ? match[0] : null;
+}
+
+export function detectMalformedPhone(text) {
+  const cleaned = String(text || '').replace(/[\s.-]/g, '');
+  if (extractPhoneNumber(text)) return null;
+  // Catch 9-digit or 11-digit typos starting with 03/05/07/08/09 (fixes real staff issue in Messenger)
+  const nearMatch = cleaned.match(/\b0(?:3|5|7|8|9)\d{7}\b|\b0(?:3|5|7|8|9)\d{9}\b/);
+  return nearMatch ? nearMatch[0] : null;
 }
 
 export function getShortBranchName(branchId) {
@@ -82,17 +91,15 @@ export function analyzeCustomerIntent(conversationHistory = [], currentMessage =
   const branch = detectBranch(currentMessage) || detectBranch(userText);
 
   const namePatterns = [
-    /(?:tên\s*(?:em|mình|tôi|của\s*mình)?\s*(?:là)?)\s*[:]?\s*([A-Za-zÀ-ỹ\s]+)/i,
+    /(?:tên\s*(?:bé|con|em|mình|tôi|của\s*mình)?\s*(?:là)?)\s*[:]?\s*([A-Za-zÀ-ỹ\s]+)/i,
     /(?:mình\s*(?:tên\s*là|tên|là))\s*([A-Za-zÀ-ỹ\s]+)/i,
-    /(?:em\s*(?:tên\s*là|tên|là))\s*([A-Za-zÀ-ỹ\s]+)/i,
-    /(?:tôi\s*(?:tên\s*là|tên|là))\s*([A-Za-zÀ-ỹ\s]+)/i,
-    /(?:chị|anh|cô|bác)\s+([A-Za-zÀ-ỹ]+)/i,
+    /(?:bé\s+)\s*([A-Za-zÀ-ỹ\s]{2,20})/i,
   ];
   for (const pattern of namePatterns) {
     const match = currentMessage.match(pattern);
     if (match && match[1]) {
       const raw = match[1].trim();
-      const stopWords = ['là', 'ở', 'tại', 'nhé', 'nha', 'ạ', 'sđt', 'phone', 'zalo', 'qua', 'cho', 'với', 'nhá', 'muốn', 'cần', 'hỏi', 'có', 'gửi', 'lấy', 'số'];
+      const stopWords = ['là', 'ở', 'tại', 'nhé', 'nha', 'ạ', 'sđt', 'phone', 'zalo', 'qua', 'cho', 'với', 'nhá', 'muốn', 'cần', 'hỏi', 'có', 'gửi', 'lấy', 'số', 'sinh', 'tuổi', 'học'];
       const words = raw.split(/\s+/);
       const cleanWords = [];
       for (const w of words) {
@@ -106,28 +113,22 @@ export function analyzeCustomerIntent(conversationHistory = [], currentMessage =
     }
   }
 
-  if (userText.includes('bé') || userText.includes('trẻ em') || userText.includes('con') || userText.includes('cháu')) {
-    if (userText.includes('4') || userText.includes('5') || userText.includes('6')) {
-      need = 'Lớp Vẽ Trẻ Em - Cấp 1: Khởi Động (4–6 tuổi)';
-    } else if (userText.includes('7') || userText.includes('8') || userText.includes('9') || userText.includes('10') || userText.includes('11')) {
+  if (userText.includes('người lớn') || userText.includes('đi làm') || userText.includes('16+') || userText.includes('mẹ học')) {
+    need = 'Lớp Vẽ Người Lớn (16+)';
+  } else if (userText.includes('bé') || userText.includes('trẻ em') || userText.includes('con') || userText.includes('cháu') || userText.includes('tuổi')) {
+    if (/\b(3|4|5|6)\b/.test(userText)) {
+      need = 'Lớp Vẽ Trẻ Em - Nhóm Dưới 7 Tuổi (3,5–6 tuổi)';
+    } else if (/\b(7|8|9|10|11)\b/.test(userText)) {
       need = 'Lớp Vẽ Trẻ Em - Cấp 2: Tăng Tốc (7–11 tuổi)';
-    } else if (userText.includes('12') || userText.includes('13') || userText.includes('14') || userText.includes('15')) {
+    } else if (/\b(12|13|14|15)\b/.test(userText)) {
       need = 'Lớp Vẽ Trẻ Em - Cấp 3: Bứt Phá (12–15 tuổi)';
     } else {
       need = 'Lớp Vẽ Trẻ Em (4–15 tuổi)';
     }
-  } else if (userText.includes('online')) {
-    need = 'Lớp Vẽ Online tương tác trực tiếp';
-  } else if (userText.includes('digital')) {
-    need = 'Digital Painting & Minh họa';
   } else if (userText.includes('màu nước') || userText.includes('watercolor')) {
     need = 'Khóa Màu Nước (Watercolor)';
   } else if (userText.includes('acrylic')) {
     need = 'Khóa Acrylic Trên Toan Canvas';
-  } else if (userText.includes('thời trang') || userText.includes('truyện tranh') || userText.includes('chì')) {
-    need = 'Khóa Vẽ Chì, Truyện Tranh & Thời Trang';
-  } else if (userText.includes('người lớn') || userText.includes('đi làm') || userText.includes('16+')) {
-    need = 'Mỹ Thuật Người Lớn (16+) & Online';
   }
 
   return { detectedName, need, branch };
@@ -139,7 +140,7 @@ export function saveLead(leadData) {
       id: `lead_${Date.now()}`,
       createdAt: new Date().toISOString(),
       ...leadData,
-      source: leadData.source || 'Chatbot Tư Vấn',
+      source: leadData.source || 'Chatbot Tư Vấn AI Website',
     };
 
     if (typeof window !== 'undefined' && window.localStorage) {
@@ -161,16 +162,13 @@ export function saveLead(leadData) {
 
 export function suggestQuickReplies(userMessage, aiReply = '') {
   const combined = (userMessage + ' ' + aiReply).toLowerCase();
-  if (combined.includes('bé') || combined.includes('trẻ em') || combined.includes('khởi động') || combined.includes('tăng tốc') || combined.includes('bứt phá')) {
-    return ['⚡ Đăng ký học thử 0đ cho bé', '📍 5 Cơ sở HN & HP', '⏰ Lịch học T3–CN', '💰 Ưu đãi học phí 25%'];
+  if (combined.includes('học phí') || combined.includes('giá')) {
+    return ['⚡ Đặt lịch học thử 0đ (2 tiếng)', '📍 Học phí Hà Nội', '📍 Học phí Hải Phòng', '⏰ Lịch học T3–CN'];
   }
-  if (combined.includes('người lớn') || combined.includes('online') || combined.includes('acrylic') || combined.includes('màu nước') || combined.includes('digital')) {
-    return ['⚡ Đăng ký học thử 0đ', '🖼️ Khóa Acrylic toan', '💻 Lớp Online', '⏰ Lịch ca tối 19h'];
-  }
-  if (combined.includes('cơ sở') || combined.includes('địa chỉ') || combined.includes('ở đâu') || combined.includes('hải phòng') || combined.includes('hà nội')) {
+  if (combined.includes('cơ sở') || combined.includes('địa chỉ') || combined.includes('ở đâu')) {
     return STUDIO_BRANCHES.map((b) => b.shortLabel);
   }
-  return ['⚡ Học thử miễn phí 0đ', '🎨 Lớp Bé (4–15t)', '🖌️ Người lớn & Online', '📍 5 Cơ sở HN & HP'];
+  return ['💰 Bảng học phí & Ưu đãi', '⚡ Đặt buổi học thử 0đ (2h)', '👩‍🎨 Sĩ số & Giáo viên', '⏰ Lịch học & Học bù'];
 }
 
 export function isLeadCardRelevant(userMessage, aiReply = '') {
@@ -179,7 +177,7 @@ export function isLeadCardRelevant(userMessage, aiReply = '') {
     combined.includes('học thử') ||
     combined.includes('đăng ký') ||
     combined.includes('số điện thoại') ||
-    combined.includes('để lại số') ||
+    combined.includes('sđt') ||
     combined.includes('zalo') ||
     combined.includes('giữ chỗ') ||
     combined.includes('học phí') ||
@@ -187,12 +185,12 @@ export function isLeadCardRelevant(userMessage, aiReply = '') {
   );
 }
 
-export function buildGeminiHistory(conversationHistory = [], currentMessage = '') {
+export function buildConversationTurns(conversationHistory = [], currentMessage = '') {
   const history = (conversationHistory || [])
     .filter((m) => m && (m.text || m.content))
     .slice(-10)
     .map((m) => ({
-      role: m.sender === 'user' || m.role === 'user' ? 'user' : 'model',
+      role: m.sender === 'user' || m.role === 'user' ? 'user' : 'assistant',
       content: m.text || m.content,
     }));
 
@@ -208,6 +206,15 @@ export function buildGeminiHistory(conversationHistory = [], currentMessage = ''
 }
 
 export async function generateBotResponse(userMessage, conversationHistory = []) {
+  const malformedPhone = detectMalformedPhone(userMessage);
+  if (malformedPhone) {
+    return {
+      text: `Dạ hình như số điện thoại **${malformedPhone}** của mình đang bị thiếu hoặc thừa chữ số (chuẩn 10 số Việt Nam) ạ! 😊\n\nBa mẹ kiểm tra và nhắn lại giúp em **đúng 10 số SĐT/Zalo** để cô giáo gửi xác nhận lịch học thử và nhận xét lộ trình riêng của bé không bị thất lạc nhé ạ!`,
+      showLeadCard: false,
+      leadCaptured: false,
+    };
+  }
+
   const phone = extractPhoneNumber(userMessage);
   const pendingLead = getPendingLead();
   const detectedBranch = detectBranch(userMessage);
@@ -219,21 +226,16 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
       branch: detectedBranch,
       need: pendingLead.need || 'Quan tâm đăng ký học thử miễn phí (0đ)',
       note: pendingLead.rawNote ? `${pendingLead.rawNote} | Khách chọn cơ sở: ${userMessage}` : `Khách chọn cơ sở: ${userMessage}`,
-      source: 'Chatbot Tư Vấn AI',
+      source: 'Chatbot Tư Vấn AI Website',
     };
 
     saveLead(finalLead);
     setPendingLead(null);
 
-    let aiReply = null;
-    try {
-      aiReply = await askGemini(buildGeminiHistory(conversationHistory, userMessage));
-    } catch (_) {}
-
-    const fallbackConfirmation = `Dạ em cảm ơn ${finalLead.name ? 'anh/chị **' + finalLead.name + '**' : 'mình'} rất nhiều ạ! 🎉\n\nEm đã lưu thông tin giữ **01 suất học thử miễn phí + kiểm tra năng khiếu** tại **${formatBranchName(detectedBranch)}**.\n\n📞 **Tư vấn viên tại ${getShortBranchName(detectedBranch)} sẽ liên hệ lại sớm nhất** qua SĐT/Zalo **${finalLead.phone}** để sắp xếp lịch học và áp dụng ưu đãi học phí lên đến 25% cho mình ạ! 🎨`;
+    const confirmationText = `Dạ em cảm ơn ${finalLead.name ? 'ba mẹ **' + finalLead.name + '**' : 'ba mẹ'} rất nhiều ạ! 🎉\n\nEm đã lưu lịch giữ **01 suất học thử miễn phí trọn vẹn 02 tiếng** tại **${formatBranchName(detectedBranch)}** (trung tâm đã chuẩn bị sẵn 100% màu nước, acrylic & giấy toan, bé không cần mang đồ ạ).\n\n📞 **Tư vấn viên tại ${getShortBranchName(detectedBranch)} sẽ kết bạn Zalo / liên hệ sớm nhất** qua số **${finalLead.phone}** để chốt khung giờ thuận tiện nhất cho gia đình mình nhé ạ! 🎨`;
 
     return {
-      text: (aiReply && aiReply.trim()) || fallbackConfirmation,
+      text: confirmationText,
       showLeadCard: false,
       leadCaptured: true,
     };
@@ -250,19 +252,14 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
         branch,
         need: intent.need,
         rawNote: userMessage,
-        source: 'Chatbot Tư Vấn AI',
+        source: 'Chatbot Tư Vấn AI Website',
       });
       setPendingLead(null);
 
-      let aiReply = null;
-      try {
-        aiReply = await askGemini(buildGeminiHistory(conversationHistory, userMessage));
-      } catch (_) {}
-
-      const fallbackConfirmation = `Dạ em cảm ơn ${intent.detectedName ? 'anh/chị **' + intent.detectedName + '**' : 'mình'} rất nhiều ạ! 🎉\n\nEm đã chuyển thông tin đăng ký giữ **01 suất học thử miễn phí (0đ)** chương trình **${intent.need}** tới **${formatBranchName(branch)}**.\n\n📞 **Tư vấn viên tại ${getShortBranchName(branch)} sẽ liên hệ lại sớm nhất** qua số điện thoại/Zalo **${phone}** để xếp ca học và tư vấn ưu đãi học phí đến 25% nhé ạ! 🎨`;
+      const confirmationText = `Dạ em đã nhận được thông tin và giữ **01 suất học thử miễn phí (02 tiếng)** chương trình **${intent.need}** tại **${formatBranchName(branch)}** rồi ạ! 🎉\n\n• **Họa phẩm:** Trung tâm chuẩn bị sẵn 100% màu vẽ & giấy toan tại xưởng.\n• **Sau buổi học thử:** Giáo viên sẽ gửi nhận xét năng lực + lộ trình riêng từng bài của con qua **Zalo ${phone}**.\n\nTư vấn viên cơ sở **${getShortBranchName(branch)}** sẽ liên hệ xác nhận ca học với mình ngay nhé ạ! 🎨`;
 
       return {
-        text: (aiReply && aiReply.trim()) || fallbackConfirmation,
+        text: confirmationText,
         showLeadCard: false,
         leadCaptured: true,
       };
@@ -275,15 +272,10 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
       rawNote: userMessage,
     });
 
-    let aiReply = null;
-    try {
-      aiReply = await askGemini(buildGeminiHistory(conversationHistory, userMessage));
-    } catch (_) {}
-
-    const fallbackAskBranch = `Dạ em đã nhận được SĐT **${phone}** của mình rồi ạ! 🎉\n\nAnh/chị muốn đăng ký học thử tại **cơ sở nào** trong 5 cơ sở của Lớp Vẽ Số Không ạ?\n\n📍 **Hà Nội (03 cơ sở):**\n• **CS1 Thanh Xuân:** LK 8TT2, 96–96B Nguyễn Huy Tưởng\n• **CS2 Cầu Giấy:** Số 22, Ngõ 259 Yên Hòa\n• **CS3 Mỹ Đình:** Số 22A Đồng Bát\n\n📍 **Hải Phòng (02 cơ sở):**\n• **CS4 Lê Chân:** Số 169A Phố Trại Lẻ\n• **CS5 Ngô Quyền:** Số 43 Phố Phạm Minh Đức\n\n*(Bấm chọn nhanh cơ sở bên dưới để em xếp lịch ngay nhé ạ!)*`;
+    const askBranchText = `Dạ em đã nhận được SĐT Zalo **${phone}** của mình rồi ạ! 🎉\n\nBa mẹ muốn đăng ký **buổi học thử miễn phí (02 tiếng)** tại cơ sở nào trong 5 cơ sở của Lớp Vẽ Số Không ạ? *(Bấm chọn nhanh cơ sở gần nhà bên dưới để em giữ sĩ số <= 10 bạn/lớp ngay nhé ạ!)*`;
 
     return {
-      text: (aiReply && aiReply.trim()) || fallbackAskBranch,
+      text: askBranchText,
       showLeadCard: false,
       leadCaptured: false,
       branchOptions: STUDIO_BRANCHES.map((b) => ({ id: b.id, name: b.shortLabel })),
@@ -291,17 +283,17 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
   }
 
   try {
-    const geminiHistory = buildGeminiHistory(conversationHistory, userMessage);
-    const aiReply = await askGemini(geminiHistory);
-    if (aiReply && aiReply.trim()) {
+    const turns = buildConversationTurns(conversationHistory, userMessage);
+    const brainRes = await askConsultationBrain(turns, 'web');
+    if (brainRes && brainRes.text) {
       return {
-        text: aiReply.trim(),
-        showLeadCard: isLeadCardRelevant(userMessage, aiReply),
-        quickReplies: suggestQuickReplies(userMessage, aiReply),
+        text: brainRes.text,
+        showLeadCard: brainRes.showLeadCard ?? isLeadCardRelevant(userMessage, brainRes.text),
+        quickReplies: brainRes.quickReplies || suggestQuickReplies(userMessage, brainRes.text),
       };
     }
   } catch (err) {
-    console.warn('[Chatbot Engine] Gemini fallback:', err);
+    console.warn('[Chatbot Engine] Fallback:', err);
   }
 
   return getLocalFallbackResponse(userMessage);
@@ -310,41 +302,33 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
 export function getLocalFallbackResponse(userMessage) {
   const text = userMessage.toLowerCase().trim();
 
-  if (text.includes('địa chỉ') || text.includes('cơ sở') || text.includes('ở đâu') || text.includes('hải phòng') || text.includes('hà nội')) {
+  if (text.includes('online')) {
     return {
-      text: `Dạ hiện tại **Hệ Thống Lớp Vẽ Số Không** có **05 cơ sở trực tiếp** cùng **Lớp Online** ạ:\n\n📍 **Hà Nội (03 cơ sở):**\n1. **CS1 Thanh Xuân:** LK 8TT2, 96–96B Nguyễn Huy Tưởng (0345 717 689)\n2. **CS2 Cầu Giấy:** Số 22, Ngõ 259 Yên Hòa (0345 717 588)\n3. **CS3 Mỹ Đình:** Số 22A Đồng Bát (0345 797 557)\n\n📍 **Hải Phòng (02 cơ sở):**\n4. **CS4 Lê Chân:** Số 169A Phố Trại Lẻ, Kênh Dương (0345 576 786)\n5. **CS5 Ngô Quyền:** Số 43 Phố Phạm Minh Đức, Gia Viên (0345 333 723)\n\n*(Lưu ý: Hiện trung tâm chưa có cơ sở tại Thủy Nguyên, nhưng có Lớp Online cho học viên ở xa ạ.)*\n\nAnh/chị đang gần cơ sở nào nhất ạ? Để lại SĐT/Zalo em xếp lịch học thử miễn phí cho mình nhé!`,
-      showLeadCard: true,
+      text: `Dạ hiện tại trung tâm **chưa mở lớp Online** ạ, vì các thầy cô muốn kèm trực tiếp cầm cọ & pha màu nước/acrylic tại xưởng (tối đa **10 bạn/lớp** với **02 giáo viên chính + 01 trợ giảng**) để đạt chất lượng tốt nhất.\n\nBa mẹ đang ở khu vực nào tại **Hà Nội** hay **Hải Phòng** để em gửi cơ sở gần nhà nhất cho bé qua **học thử miễn phí 02 tiếng** ạ?`,
+      showLeadCard: false,
       quickReplies: STUDIO_BRANCHES.map((b) => b.shortLabel),
     };
   }
 
-  if (text.includes('bé') || text.includes('trẻ em') || text.includes('con') || text.includes('4–15') || text.includes('tuổi')) {
+  if (text.includes('học phí') || text.includes('giá') || text.includes('ưu đãi') || text.includes('bao nhiêu')) {
     return {
-      text: `Dạ Lớp Vẽ Trẻ Em tại **Lớp Vẽ Số Không** nhận các bé từ **4 đến 15 tuổi** theo **Lộ trình "Thành họa sĩ" 3 Cấp độ**:\n\n• **Cấp 1: Khởi Động (4–6 tuổi)** — Khám phá thế giới sắc màu, vui chơi với nghệ thuật.\n• **Cấp 2: Tăng Tốc (7–11 tuổi)** — Làm chủ kỹ năng, thử thách nhiều chất liệu & phong cách.\n• **Cấp 3: Bứt Phá (12–15 tuổi)** — Định hình phong cách riêng, kỹ thuật chuyên sâu.\n\n✨ Tôn chỉ **Không vẽ hộ – Không dựng hình hộ – Không pha màu hộ**, bao trọn dụng cụ & có Triển lãm tranh cuối khóa!\n\nBé nhà mình năm nay mấy tuổi và ở khu vực nào ạ? Ba mẹ để lại SĐT em đặt buổi **học thử miễn phí + kiểm tra năng khiếu** cho con nhé!`,
+      text: `Dạ học phí tại **Lớp Vẽ Số Không** đã **bao gồm 100% họa phẩm** (mỗi buổi **02 tiếng**, đi buổi nào tích buổi đó, nghỉ báo trước được bảo lưu học bù ạ):\n\n📍 **Khu vực Hà Nội (Thanh Xuân, Yên Hòa, Mỹ Đình):**\n• **1 khóa (-20%):** 12 buổi = **2.000.000₫** | 30 buổi = **4.000.000₫**\n• **2 khóa (-25%):** 12 buổi = **1.875.000₫/khóa** | 30 buổi = **3.750.000₫/khóa**\n\n📍 **Khu vực Hải Phòng (Trại Lẻ, Phạm Minh Đức):**\n• **1 khóa (-35%):** 12 buổi = **1.625.000₫** | 30 buổi = **3.250.000₫**\n• **2 khóa (-40%):** 12 buổi = **1.500.000₫/khóa** | 30 buổi = **3.000.000₫/khóa**\n\n🎁 Bé được tặng **01 buổi học thử miễn phí (02 tiếng)** đánh giá năng lực trước khi đăng ký. Ba mẹ gần cơ sở nào để em giữ lịch thử cho con ạ?`,
       showLeadCard: true,
-      quickReplies: ['⚡ Đăng ký học thử 0đ cho bé', '📍 5 Cơ sở HN & HP', '💰 Ưu đãi học phí 25%'],
+      quickReplies: ['⚡ Đặt buổi học thử 0đ (2h)', '📍 5 Cơ sở HN & HP', '⏰ Lịch học T3–CN'],
     };
   }
 
-  if (text.includes('học phí') || text.includes('giá') || text.includes('ưu đãi') || text.includes('25%')) {
+  if (text.includes('lịch') || text.includes('giờ') || text.includes('ca học') || text.includes('thứ 2') || text.includes('học bù')) {
     return {
-      text: `Dạ tại **Lớp Vẽ Số Không**:\n🎁 **Tặng buổi học thử miễn phí (0đ)** + **Kiểm tra năng khiếu** — *"Học thử miễn phí – Hài lòng mới đăng ký!"*\n🔥 Hiện đang có **ưu đãi học phí lên đến 25%** cho học viên đăng ký mới.\n🎨 **Học phí đã bao gồm toàn bộ dụng cụ và vật liệu học tập** (không phát sinh phụ phí).\n\nAnh/chị để lại **SĐT/Zalo** và **cơ sở gần nhà** để tư vấn viên gửi bảng học phí chi tiết theo độ tuổi của mình nhé ạ!`,
+      text: `Dạ lịch hoạt động tại cả 5 cơ sở **Lớp Vẽ Số Không** *(Thứ 2 hàng tuần nghỉ)*:\n\n• **Thứ 3 – Thứ 6:** 14h30–16h30 | 17h00–19h00 | 19h00–21h00\n• **Thứ 7 – Chủ Nhật:** 09h00–11h00 | 14h30–16h30 | 17h00–19h00\n\n✨ Đi học buổi nào tính buổi đó, nghỉ ốm/bận báo trước được **bảo lưu & học bù** không mất buổi. Ba mẹ muốn đặt **buổi học thử miễn phí 02 tiếng** cho bé vào chiều ngày thường hay cuối tuần này ạ?`,
       showLeadCard: true,
-      quickReplies: ['⚡ Giữ suất học thử 0đ', '📍 5 Cơ sở HN & HP', '⏰ Lịch học T3–CN'],
-    };
-  }
-
-  if (text.includes('lịch') || text.includes('giờ') || text.includes('ca học') || text.includes('cuối tuần') || text.includes('tối')) {
-    return {
-      text: `Dạ lịch học tại **Lớp Vẽ Số Không** rất linh hoạt từ **Thứ 3 đến Chủ Nhật** ạ:\n\n• **Ca Sáng (Thứ 7 & CN):** 09:00 – 11:00\n• **Ca Chiều (Thứ 3 – CN):** 14:30 – 16:30 | 17:00 – 19:00\n• **Ca Tối (Thứ 3 – Thứ 6):** 19:00 – 21:00\n• **Lớp Online:** Xếp lịch tương tác trực tiếp linh hoạt.\n\nAnh/chị để lại **SĐT/Zalo** để trung tâm kiểm tra chỗ trống và giữ ca học thử thuận tiện nhất cho mình nhé!`,
-      showLeadCard: true,
-      quickReplies: ['⚡ Đăng ký học thử 0đ', '📍 5 Cơ sở HN & HP'],
+      quickReplies: ['⚡ Đặt buổi học thử 0đ (2h)', '💰 Bảng học phí & Ưu đãi'],
     };
   }
 
   return {
-    text: `Dạ trung tâm **Lớp Vẽ Số Không (Mỹ Thuật Số Không)** luôn sẵn sàng hỗ trợ anh/chị ạ! 🎨\n\n• 🎨 **Lớp Trẻ Em (4–15 tuổi):** 3 Cấp độ (Khởi Động, Tăng Tốc, Bứt Phá)\n• 🖌️ **Mỹ Thuật Mọi Lứa Tuổi (16+) & Lớp Online:** Acrylic, Màu nước, Sáp dầu, Chì, Truyện tranh, Thời trang, Digital Painting\n• ⚡ **Ưu đãi:** Học thử miễn phí + Kiểm tra năng khiếu + Ưu đãi học phí đến **25%**\n• 📍 **05 Cơ sở:** Thanh Xuân, Yên Hòa (Cầu Giấy), Mỹ Đình (HN) & Lê Chân, Ngô Quyền (HP)\n\nAnh/chị đang quan tâm thông tin nào nhất ạ? Nhắn em hoặc bấm các gợi ý bên dưới nhé!`,
+    text: `Dạ **Lớp Vẽ Số Không (Mỹ Thuật Số Không)** xin chào ba mẹ ạ! 🎨\n\n• 👩‍🎨 **Kèm sát cá nhân hóa:** Tối đa **10 bạn/ca** cùng **02 giáo viên chính ĐH Mỹ thuật + 01 trợ giảng**, mỗi bé 1 lộ trình riêng (*Không vẽ hộ – Không dựng hình hộ*).\n• 🎁 **Trải nghiệm trước:** Tặng **01 buổi học thử miễn phí trọn vẹn 02 tiếng** (đã chuẩn bị sẵn 100% màu nước & acrylic).\n• 📍 **05 Cơ sở trực tiếp:** Thanh Xuân, Yên Hòa, Mỹ Đình (HN) & Trại Lẻ, Phạm Minh Đức (HP).\n\nBé nhà mình mấy tuổi và gia đình đang ở khu vực nào để em tư vấn chi tiết nhất ạ?`,
     showLeadCard: true,
-    quickReplies: ['🎨 Lớp vẽ cho bé (4–15t)', '🖌️ Người lớn & Online', '📍 5 Cơ sở HN & HP', '💰 Ưu đãi học phí 25%'],
+    quickReplies: ['💰 Bảng học phí & Ưu đãi', '⚡ Đặt buổi học thử 0đ (2h)', '👩‍🎨 Sĩ số & Giáo viên', '⏰ Lịch học & Học bù'],
   };
 }
