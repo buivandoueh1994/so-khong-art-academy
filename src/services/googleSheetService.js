@@ -3,7 +3,9 @@
 // Tab Route: 'art_center'
 
 import { STUDIO_BRANCHES, getBranchById, getBranchFullDisplay } from '../data/studioData';
-import { trackMetaLead } from './metaPixelService';
+import { trackMetaLead, captureAdAttribution } from './metaPixelService';
+
+const ADS_WAR_ROOM_BEACON_URL = 'https://tro-ly-ca-nhan-pi.vercel.app/api/ads-lead-beacon';
 
 export const GOOGLE_SHEET_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbx-QE3ampBHhFNLpUOqATB7T3y9bsrAoGALJ95uxc7-JpWpPs9-QDqlGfsaifBJqPiY/exec';
@@ -163,6 +165,30 @@ export async function sendLeadToGoogleSheet(leadData = {}) {
       content_name: formattedNeed,
       content_category: formattedBranch,
     });
+
+    // Non-blocking sync to AI Ads War Room V6.0 (ads_lead_events + Telegram alert)
+    try {
+      const attr = captureAdAttribution();
+      const adClickId = attr?.fbclid ? `fbclid:${attr.fbclid}` : attr?.gclid || '';
+      fetch(ADS_WAR_ROOM_BEACON_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          accountSlug: 'lop_ve_so_khong',
+          eventType: leadData.source === 'chatbot' ? 'chatbot_lead' : 'trial_form',
+          customerName: formattedName,
+          customerPhone: cleanPhone,
+          guestCount: formattedNeed,
+          bookingTime: leadData.preferredTime || leadData.preferredSchedule || '',
+          gclid: adClickId,
+          utmSource: attr?.utmSource || 'website_direct',
+          utmCampaign: attr?.utmCampaign || '',
+          note: `${formattedBranch}${formattedNote ? ` | ${formattedNote}` : ''}`,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+
     return true;
   } catch (error) {
     console.error('[Google Sheet Service] Lỗi khi gửi Webhook tới Google Sheet:', error);
