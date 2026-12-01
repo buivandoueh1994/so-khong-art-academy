@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { TrialModal } from './components/TrialModal';
 import { ChatWidget } from './components/ChatWidget';
 import { DEFAULT_BRANCH_ID } from './data/studioData';
+import { trackMetaPageView, trackMetaViewContent } from './services/metaPixelService';
 
 export function App() {
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'kids' | 'adults'
@@ -36,10 +37,15 @@ export function App() {
     setCurrentView(view);
     if (view === 'kids') {
       window.location.hash = '#/kids';
+      trackMetaPageView();
+      trackMetaViewContent({ content_name: 'Lớp Vẽ Trẻ Em (4–15 tuổi)', content_category: 'kids' });
     } else if (view === 'adults') {
       window.location.hash = '#/adults';
+      trackMetaPageView();
+      trackMetaViewContent({ content_name: 'Lớp Vẽ Mọi Lứa Tuổi (16+) & Online', content_category: 'adults' });
     } else {
       window.location.hash = '#/';
+      trackMetaPageView();
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

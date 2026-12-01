@@ -3,6 +3,7 @@
 // Tab Route: 'art_center'
 
 import { STUDIO_BRANCHES, getBranchById, getBranchFullDisplay } from '../data/studioData';
+import { trackMetaLead } from './metaPixelService';
 
 export const GOOGLE_SHEET_WEBHOOK_URL =
   'https://script.google.com/macros/s/AKfycbx-QE3ampBHhFNLpUOqATB7T3y9bsrAoGALJ95uxc7-JpWpPs9-QDqlGfsaifBJqPiY/exec';
@@ -158,6 +159,10 @@ export async function sendLeadToGoogleSheet(leadData = {}) {
     }
 
     recentSentLeads.set(cleanPhone, now);
+    trackMetaLead({
+      content_name: formattedNeed,
+      content_category: formattedBranch,
+    });
     return true;
   } catch (error) {
     console.error('[Google Sheet Service] Lỗi khi gửi Webhook tới Google Sheet:', error);
