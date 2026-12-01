@@ -3,7 +3,7 @@ import {
   MessageCircle, X, Send, Sparkles, RefreshCw,
   ChevronUp, ShieldCheck, ArrowRight
 } from 'lucide-react';
-import { generateBotResponse, saveLead, getShortBranchName } from '../services/chatbotService';
+import { generateBotResponse, saveLead, getShortBranchName, detectBranch } from '../services/chatbotService';
 import { formatBranchName } from '../services/googleSheetService';
 import { BrandStamp } from './Doodles';
 import { STUDIO_BRAND, STUDIO_BRANCHES, DEFAULT_BRANCH_ID } from '../data/studioData';
@@ -33,6 +33,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     branch: DEFAULT_BRANCH_ID,
   });
   const [leadFormSubmitted, setLeadFormSubmitted] = useState(false);
+  const [isLeadDrawerOpen, setIsLeadDrawerOpen] = useState(false);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -99,6 +100,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
       setMessages(INITIAL_MESSAGES);
       localStorage.removeItem('sokhong_chat_history_v3');
       setLeadFormSubmitted(false);
+      setIsLeadDrawerOpen(false);
     }
   };
 
@@ -109,6 +111,11 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
   const handleSendMessage = async (textToSend) => {
     const text = (textToSend || inputValue).trim();
     if (!text || isTyping) return;
+
+    const detectedBranchInMsg = detectBranch(text);
+    if (detectedBranchInMsg) {
+      setLeadFormData((prev) => ({ ...prev, branch: detectedBranchInMsg }));
+    }
 
     const userMsg = {
       id: `msg-${Date.now()}`,
@@ -164,6 +171,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     });
 
     setLeadFormSubmitted(true);
+    setIsLeadDrawerOpen(false);
 
     try {
       confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
@@ -172,7 +180,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
     const confirmMsg = {
       id: `msg-bot-confirm-${Date.now()}`,
       sender: 'bot',
-      text: `Dạ em cảm ơn ${leadFormData.name ? 'anh/chị **' + leadFormData.name + '**' : 'mình'} rất nhiều ạ! 🎉\n\nEm đã lưu thông tin giữ **01 suất học thử miễn phí + kiểm tra năng khiếu** tại **${formatBranchName(leadFormData.branch)}**.\n\n📞 **Tư vấn viên tại ${getShortBranchName(leadFormData.branch)} sẽ liên hệ lại sớm nhất** qua số điện thoại/Zalo **${leadFormData.phone}** để sắp xếp ca học và gửi ưu đãi học phí lên đến 25% cho mình ạ! 🎨`,
+      text: `Dạ em cảm ơn ${leadFormData.name ? 'ba mẹ **' + leadFormData.name + '**' : 'ba mẹ'} rất nhiều ạ! 🎉\n\nEm đã lưu lịch giữ **01 suất học thử miễn phí trọn vẹn 02 tiếng** tại **${formatBranchName(leadFormData.branch)}** (trung tâm đã chuẩn bị sẵn 100% họa phẩm, bé không cần mang đồ ạ).\n\n📞 **Tư vấn viên tại ${getShortBranchName(leadFormData.branch)} sẽ kết bạn Zalo / liên hệ sớm nhất** qua số **${leadFormData.phone}** để chốt khung giờ học thử phù hợp nhất ạ! 🎨`,
     };
 
     setMessages((prev) => [...prev, confirmMsg]);
@@ -359,22 +367,36 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
             </div>
           </div>
 
-          <div className="bg-amber-100/90 py-1.5 px-3 border-b border-amber-200 text-[11px] text-amber-950 flex items-center justify-between">
-            <span className="flex items-center gap-1 font-bold">
-              <Sparkles className="w-3 h-3 text-amber-600" />
-              Học thử 0đ + Ưu đãi đến {STUDIO_BRAND.promoDiscount}
+          <div className="bg-amber-100/80 py-1.5 px-3 border-b border-amber-200 text-[11px] text-amber-950 flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1 font-semibold truncate">
+              <Sparkles className="w-3 h-3 text-amber-600 flex-shrink-0" />
+              Học thử 0đ (2h) · Tối đa 10 bạn/lớp
             </span>
-            <span className="font-mono text-[10px] text-amber-800">5 CS HN &amp; HP</span>
+            {!leadFormSubmitted && (
+              <button
+                type="button"
+                onClick={() => setIsLeadDrawerOpen((prev) => !prev)}
+                className={`px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors flex-shrink-0 ${
+                  isLeadDrawerOpen
+                    ? 'bg-charcoal-900 text-amber-300 border-charcoal-900'
+                    : 'bg-white hover:bg-amber-200/70 text-charcoal-900 border-amber-300'
+                }`}
+              >
+                {isLeadDrawerOpen ? 'Ẩn phiếu' : 'Đặt lịch 0đ'}
+              </button>
+            )}
           </div>
 
           <div className="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs">
-            {messages.map((msg) => (
+            {messages.map((msg, mIdx) => {
+              const isLatestBotMsg = msg.sender === 'bot' && mIdx === messages.length - 1;
+              return (
               <div
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`p-3 rounded-2xl max-w-[85%] leading-relaxed ${
+                  className={`p-3 rounded-2xl max-w-[88%] leading-relaxed ${
                     msg.sender === 'user'
                       ? 'bg-charcoal-900 text-amber-100 rounded-br-xs shadow-sm font-medium'
                       : 'bg-white text-charcoal-800 rounded-bl-xs border border-amber-200/90 shadow-sm'
@@ -382,7 +404,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                 >
                   {renderFormattedText(msg.text)}
 
-                  {msg.branchOptions && !leadFormSubmitted && (
+                  {isLatestBotMsg && msg.branchOptions && !leadFormSubmitted && (
                     <div className="mt-2.5 pt-2 border-t border-amber-200/80">
                       <p className="text-[11px] font-bold text-amber-950 mb-1.5 flex items-center gap-1">
                         <span>📍</span> Bấm chọn nhanh cơ sở bạn muốn học:
@@ -393,7 +415,7 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                             key={opt.id}
                             type="button"
                             onClick={() => handleSendMessage(opt.name)}
-                            className="text-[11px] bg-amber-50 hover:bg-amber-200 text-charcoal-900 border border-amber-300 font-semibold px-2.5 py-1 rounded-lg transition-all shadow-2xs hover:scale-105 active:scale-95 text-left"
+                            className="text-[11px] bg-amber-50 hover:bg-amber-200 text-charcoal-900 border border-amber-300 font-semibold px-2.5 py-1 rounded-lg transition-all shadow-2xs active:scale-95 text-left"
                           >
                             {opt.name}
                           </button>
@@ -402,15 +424,31 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                     </div>
                   )}
 
-                  {msg.quickReplies && !leadFormSubmitted && (
-                    <div className="mt-2.5 pt-2 border-t border-amber-200/70">
+                  {isLatestBotMsg && msg.showLeadCard && !leadFormSubmitted && !isLeadDrawerOpen && (
+                    <div className="mt-2.5 pt-2 border-t border-amber-100">
+                      <button
+                        type="button"
+                        onClick={() => setIsLeadDrawerOpen(true)}
+                        className="w-full py-1.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-bold text-[11px] flex items-center justify-between transition-colors"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                          Mở phiếu giữ suất học thử (0đ)
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-amber-700" />
+                      </button>
+                    </div>
+                  )}
+
+                  {isLatestBotMsg && msg.quickReplies && !leadFormSubmitted && (
+                    <div className="mt-2.5 pt-2 border-t border-amber-100/90">
                       <div className="flex flex-wrap gap-1.5">
                         {msg.quickReplies.map((replyText, rIdx) => (
                           <button
                             key={rIdx}
                             type="button"
                             onClick={() => handleSendMessage(replyText)}
-                            className="text-[11px] bg-amber-100/70 hover:bg-amber-200 text-charcoal-900 border border-amber-300/80 font-medium px-2.5 py-1 rounded-full transition-all shadow-2xs hover:scale-105 active:scale-95"
+                            className="text-[11px] bg-stone-50 hover:bg-amber-100 text-charcoal-800 border border-stone-200/90 hover:border-amber-300 font-medium px-2.5 py-1 rounded-full transition-all active:scale-95"
                           >
                             {replyText}
                           </button>
@@ -419,81 +457,9 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
                     </div>
                   )}
                 </div>
-
-                {msg.showLeadCard && !leadFormSubmitted && (
-                  <div className="mt-2.5 p-3 bg-amber-50 rounded-2xl border-2 border-amber-300 max-w-[92%] shadow-sm">
-                    <div className="flex items-center gap-1.5 text-amber-900 font-heading font-black text-xs mb-2">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      Giữ suất học thử miễn phí (0đ)
-                    </div>
-
-                    <form onSubmit={handleMiniLeadSubmit} className="space-y-2">
-                      <input
-                        type="text"
-                        placeholder="Họ tên phụ huynh hoặc học viên..."
-                        value={leadFormData.name}
-                        onChange={(e) => setLeadFormData({ ...leadFormData, name: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
-                      />
-
-                      <input
-                        type="tel"
-                        placeholder="Số điện thoại / Zalo *"
-                        required
-                        value={leadFormData.phone}
-                        onChange={(e) => setLeadFormData({ ...leadFormData, phone: e.target.value })}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
-                      />
-
-                      <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-                        <button
-                          type="button"
-                          onClick={() => setLeadFormData({ ...leadFormData, audience: 'kids' })}
-                          className={`py-1 px-1.5 rounded-lg border font-bold transition-all text-center ${
-                            leadFormData.audience === 'kids'
-                              ? 'bg-amber-400 text-charcoal-900 border-zinc-900'
-                              : 'bg-white text-charcoal-700 border-stone-200'
-                          }`}
-                        >
-                          🎨 Lớp Bé (4–15t)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setLeadFormData({ ...leadFormData, audience: 'adults' })}
-                          className={`py-1 px-1.5 rounded-lg border font-bold transition-all text-center ${
-                            leadFormData.audience === 'adults'
-                              ? 'bg-stone-900 text-amber-300 border-stone-900'
-                              : 'bg-white text-charcoal-700 border-stone-200'
-                          }`}
-                        >
-                          🖌️ Người Lớn / Online
-                        </button>
-                      </div>
-
-                      <select
-                        value={leadFormData.branch}
-                        onChange={(e) => setLeadFormData({ ...leadFormData, branch: e.target.value })}
-                        className="w-full px-2 py-1.5 rounded-lg border border-amber-300 text-[11px] outline-none bg-white"
-                      >
-                        {STUDIO_BRANCHES.map((b) => (
-                          <option key={b.id} value={b.id}>
-                            {b.optionLabel}
-                          </option>
-                        ))}
-                      </select>
-
-                      <button
-                        type="submit"
-                        className="w-full py-2 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-1.5 uppercase tracking-wide"
-                      >
-                        <span>Xác nhận giữ chỗ (0đ)</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    </form>
-                  </div>
-                )}
               </div>
-            ))}
+              );
+            })}
 
             {isTyping && (
               <div className="flex items-center gap-2 text-stone-500 text-xs p-2">
@@ -509,17 +475,103 @@ export const ChatWidget = ({ onOpenTrialModal }) => {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="p-2 bg-amber-50/60 border-t border-amber-200/80 overflow-x-auto flex gap-1.5 no-scrollbar">
-            {quickPrompts.map((prompt, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleSendMessage(prompt)}
-                className="px-2.5 py-1 bg-white hover:bg-amber-100 text-charcoal-800 text-[11px] font-semibold rounded-full border border-amber-200 whitespace-nowrap transition-colors flex-shrink-0"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
+          {isLeadDrawerOpen && !leadFormSubmitted && (
+            <div className="p-3 bg-amber-50/95 border-t-2 border-amber-300 shadow-inner animate-fadeIn">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-1.5 text-amber-950 font-heading font-black text-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                  Phiếu giữ suất học thử 0đ (02 tiếng)
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsLeadDrawerOpen(false)}
+                  className="p-1 text-charcoal-500 hover:text-charcoal-900 rounded-md hover:bg-amber-200/60"
+                  aria-label="Đóng phiếu đăng ký"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <form onSubmit={handleMiniLeadSubmit} className="space-y-1.5">
+                <div className="grid grid-cols-2 gap-1.5">
+                  <input
+                    type="text"
+                    placeholder="Tên bé / Phụ huynh"
+                    value={leadFormData.name}
+                    onChange={(e) => setLeadFormData({ ...leadFormData, name: e.target.value })}
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="SĐT / Zalo *"
+                    required
+                    value={leadFormData.phone}
+                    onChange={(e) => setLeadFormData({ ...leadFormData, phone: e.target.value })}
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs outline-none bg-white focus:border-zinc-900"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setLeadFormData({ ...leadFormData, audience: 'kids' })}
+                    className={`py-1 px-1.5 rounded-lg border font-bold transition-all text-center ${
+                      leadFormData.audience === 'kids'
+                        ? 'bg-amber-400 text-charcoal-900 border-zinc-900'
+                        : 'bg-white text-charcoal-700 border-stone-200'
+                    }`}
+                  >
+                    🎨 Lớp Bé (4–15t)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLeadFormData({ ...leadFormData, audience: 'adults' })}
+                    className={`py-1 px-1.5 rounded-lg border font-bold transition-all text-center ${
+                      leadFormData.audience === 'adults'
+                        ? 'bg-stone-900 text-amber-300 border-stone-900'
+                        : 'bg-white text-charcoal-700 border-stone-200'
+                    }`}
+                  >
+                    🖌️ Người Lớn (16+)
+                  </button>
+                </div>
+
+                <select
+                  value={leadFormData.branch}
+                  onChange={(e) => setLeadFormData({ ...leadFormData, branch: e.target.value })}
+                  className="w-full px-2 py-1.5 rounded-lg border border-amber-300 text-[11px] outline-none bg-white"
+                >
+                  {STUDIO_BRANCHES.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.optionLabel}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="submit"
+                  className="w-full py-1.5 bg-charcoal-900 hover:bg-charcoal-800 text-amber-300 font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-1.5 uppercase tracking-wide"
+                >
+                  <span>Xác nhận giữ suất học thử (0đ)</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </form>
+            </div>
+          )}
+
+          {messages.length === 1 && !isLeadDrawerOpen && (
+            <div className="p-2 bg-amber-50/50 border-t border-amber-200/70 overflow-x-auto flex gap-1.5 no-scrollbar">
+              {quickPrompts.map((prompt, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSendMessage(prompt)}
+                  className="px-2.5 py-1 bg-white hover:bg-amber-100 text-charcoal-800 text-[11px] font-semibold rounded-full border border-amber-200 whitespace-nowrap transition-colors flex-shrink-0"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="p-3 bg-white border-t border-amber-200">
             <form

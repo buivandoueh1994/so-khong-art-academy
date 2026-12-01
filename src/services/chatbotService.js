@@ -171,17 +171,18 @@ export function suggestQuickReplies(userMessage, aiReply = '') {
   return ['💰 Bảng học phí & Ưu đãi', '⚡ Đặt buổi học thử 0đ (2h)', '👩‍🎨 Sĩ số & Giáo viên', '⏰ Lịch học & Học bù'];
 }
 
-export function isLeadCardRelevant(userMessage, aiReply = '') {
-  const combined = (userMessage + ' ' + aiReply).toLowerCase();
-  return (
-    combined.includes('học thử') ||
-    combined.includes('đăng ký') ||
-    combined.includes('số điện thoại') ||
-    combined.includes('sđt') ||
-    combined.includes('zalo') ||
-    combined.includes('giữ chỗ') ||
-    combined.includes('học phí') ||
-    combined.includes('lịch học')
+function stripVn(str = '') {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
+}
+
+export function isLeadCardRelevant(userMessage = '') {
+  const normUser = stripVn(userMessage);
+  return /\b(dang ky|dat lich|dat buoi|giu cho|xep lich|cho be qua|cho con qua|muon hoc thu|hoc thu tai|hoc thu cs\d|thu 7|chu nhat|chieu mai|sang mai|toi mai)\b/.test(
+    normUser
   );
 }
 
@@ -288,7 +289,7 @@ export async function generateBotResponse(userMessage, conversationHistory = [])
     if (brainRes && brainRes.text) {
       return {
         text: brainRes.text,
-        showLeadCard: brainRes.showLeadCard ?? isLeadCardRelevant(userMessage, brainRes.text),
+        showLeadCard: Boolean(brainRes.showLeadCard) && isLeadCardRelevant(userMessage),
         quickReplies: brainRes.quickReplies || suggestQuickReplies(userMessage, brainRes.text),
       };
     }
@@ -313,7 +314,7 @@ export function getLocalFallbackResponse(userMessage) {
   if (text.includes('học phí') || text.includes('giá') || text.includes('ưu đãi') || text.includes('bao nhiêu')) {
     return {
       text: `Dạ học phí tại **Lớp Vẽ Số Không** đã **bao gồm 100% họa phẩm** (mỗi buổi **02 tiếng**, đi buổi nào tích buổi đó, nghỉ báo trước được bảo lưu học bù ạ):\n\n📍 **Khu vực Hà Nội (Thanh Xuân, Yên Hòa, Mỹ Đình):**\n• **1 khóa (-20%):** 12 buổi = **2.000.000₫** | 30 buổi = **4.000.000₫**\n• **2 khóa (-25%):** 12 buổi = **1.875.000₫/khóa** | 30 buổi = **3.750.000₫/khóa**\n\n📍 **Khu vực Hải Phòng (Trại Lẻ, Phạm Minh Đức):**\n• **1 khóa (-35%):** 12 buổi = **1.625.000₫** | 30 buổi = **3.250.000₫**\n• **2 khóa (-40%):** 12 buổi = **1.500.000₫/khóa** | 30 buổi = **3.000.000₫/khóa**\n\n🎁 Bé được tặng **01 buổi học thử miễn phí (02 tiếng)** đánh giá năng lực trước khi đăng ký. Ba mẹ gần cơ sở nào để em giữ lịch thử cho con ạ?`,
-      showLeadCard: true,
+      showLeadCard: isLeadCardRelevant(userMessage),
       quickReplies: ['⚡ Đặt buổi học thử 0đ (2h)', '📍 5 Cơ sở HN & HP', '⏰ Lịch học T3–CN'],
     };
   }
@@ -321,14 +322,14 @@ export function getLocalFallbackResponse(userMessage) {
   if (text.includes('lịch') || text.includes('giờ') || text.includes('ca học') || text.includes('thứ 2') || text.includes('học bù')) {
     return {
       text: `Dạ lịch hoạt động tại cả 5 cơ sở **Lớp Vẽ Số Không** *(Thứ 2 hàng tuần nghỉ)*:\n\n• **Thứ 3 – Thứ 6:** 14h30–16h30 | 17h00–19h00 | 19h00–21h00\n• **Thứ 7 – Chủ Nhật:** 09h00–11h00 | 14h30–16h30 | 17h00–19h00\n\n✨ Đi học buổi nào tính buổi đó, nghỉ ốm/bận báo trước được **bảo lưu & học bù** không mất buổi. Ba mẹ muốn đặt **buổi học thử miễn phí 02 tiếng** cho bé vào chiều ngày thường hay cuối tuần này ạ?`,
-      showLeadCard: true,
+      showLeadCard: isLeadCardRelevant(userMessage),
       quickReplies: ['⚡ Đặt buổi học thử 0đ (2h)', '💰 Bảng học phí & Ưu đãi'],
     };
   }
 
   return {
     text: `Dạ **Lớp Vẽ Số Không (Mỹ Thuật Số Không)** xin chào ba mẹ ạ! 🎨\n\n• 👩‍🎨 **Kèm sát cá nhân hóa:** Tối đa **10 bạn/ca** cùng **02 giáo viên chính ĐH Mỹ thuật + 01 trợ giảng**, mỗi bé 1 lộ trình riêng (*Không vẽ hộ – Không dựng hình hộ*).\n• 🎁 **Trải nghiệm trước:** Tặng **01 buổi học thử miễn phí trọn vẹn 02 tiếng** (đã chuẩn bị sẵn 100% màu nước & acrylic).\n• 📍 **05 Cơ sở trực tiếp:** Thanh Xuân, Yên Hòa, Mỹ Đình (HN) & Trại Lẻ, Phạm Minh Đức (HP).\n\nBé nhà mình mấy tuổi và gia đình đang ở khu vực nào để em tư vấn chi tiết nhất ạ?`,
-    showLeadCard: true,
+    showLeadCard: false,
     quickReplies: ['💰 Bảng học phí & Ưu đãi', '⚡ Đặt buổi học thử 0đ (2h)', '👩‍🎨 Sĩ số & Giáo viên', '⏰ Lịch học & Học bù'],
   };
 }
